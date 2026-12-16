@@ -418,7 +418,7 @@
     <div class="brand-tag">Apple IRP 獨立維修中心</div>
     <h1>JRS 金日鑫｜維修服務條款</h1>
     <p>請詳閱重點並同意放棄審閱期，填寫資料後前往 LINE 完成報到</p>
-    <div class="version-badge">條款版本：v2026.12 ｜ 最後更新：2026/12/15</div>
+    <div class="version-badge">條款版本：v2026.12 ｜ 最後更新：2026/12/16</div>
   </header>
 
   <main class="container">
@@ -479,7 +479,7 @@
         </div>
       </details>
 
-           <details class="clause-item">
+      <details class="clause-item">
         <summary>四、資料安全、開機密碼與關閉「尋找」規範</summary>
         <div class="clause-body">
           <ol>
@@ -490,7 +490,6 @@
           </ol>
         </div>
       </details>
-
 
       <details class="clause-item">
         <summary>五、高風險機型、無法恢復原狀與不可抗力</summary>
@@ -554,7 +553,7 @@
         <div class="clause-body">
           <ol>
             <li>本條款以中華民國法律為準據法，如涉訟合意以<strong>臺灣臺北地方法院</strong>為第一審管轄法院。</li>
-            <li><strong>同意後提醒：</strong>請保持 LINE 通知開啟以利確認報價或取件；取件當天請預留 5–10 分鐘現場驗機；完修取回後建議立即變更開機密碼並備份資料，且使用原廠或通過 BSMI／PD 認證之合格充電器。</li>
+            <li><strong>同意後提醒：</strong>請保持 LINE 通知開啟以利確認報價或取件；取件當天請預留 5–10 分鐘現場驗機；完修取回後建議立即變更開機密碼、重新開啟「尋找」並備份資料，且使用原廠或通過 BSMI／PD 認證之合格充電器。</li>
           </ol>
         </div>
       </details>
@@ -577,8 +576,8 @@
         </div>
 
         <div class="form-group">
-          <label for="customerPhone">手機號碼<span class="required-star">*</span></label>
-          <input type="tel" id="customerPhone" name="phone" placeholder="例如：0912345678" inputmode="tel" autocomplete="tel" required />
+          <label for="customerPhone">聯絡電話／手機<span class="required-star">*</span></label>
+          <input type="tel" id="customerPhone" name="phone" placeholder="例如：0912-345678（國外電話請加國碼，如 +852...）" inputmode="tel" autocomplete="tel" required />
         </div>
 
         <div id="errorMsg" class="error-msg"></div>
@@ -588,10 +587,10 @@
         </button>
       </form>
 
-      <!-- 新好友防呆面板 -->
+      <!-- 新好友與電腦版防呆面板 -->
       <div id="fallbackBox" class="fallback-box">
         <h4>📋 已為您複製報到文字，正在開啟 LINE...</h4>
-        <p>若您是<strong>首次加入好友</strong>，進入聊天室後若輸入框未自動帶入文字，請直接在對話框「貼上並傳送」即可！</p>
+        <p>若您是<strong>首次加入好友</strong>或使用電腦瀏覽，進入聊天室後若輸入框未自動帶入文字，請直接在對話框「貼上並傳送」即可！</p>
         <div id="previewText" class="preview-text"></div>
         <button type="button" class="btn-line" id="reopenLineBtn">重新開啟 LINE（JRS 金日鑫）</button>
         <button type="button" class="btn-secondary" id="copyAgainBtn">再次複製上方報到文字</button>
@@ -625,6 +624,7 @@
   <script>
     const CONFIG = {
       LINE_ID: "@qzs8714g",
+      LINE_PAGE_URL: "https://page.line.me/qzs8714g",
       TERMS_VERSION: "v2026.12",
       // 第二階段升級串接 Ragic 時填入 Webhook 網址即可
       RAGIC_WEBHOOK_URL: ""
@@ -655,6 +655,17 @@
 
     let lastLineUrl = "";
     let lastMessageText = "";
+
+    // 輸入時即時格式化：09 開頭自動轉 09xx-xxxxxx，國外電話則保留原樣
+    phoneInput.addEventListener("input", function () {
+      const val = phoneInput.value.trim();
+      if (val.startsWith("09")) {
+        const digits = val.replace(/\D/g, "").slice(0, 10);
+        phoneInput.value = digits.length > 4
+          ? digits.slice(0, 4) + "-" + digits.slice(4)
+          : digits;
+      }
+    });
 
     function showError(msg) {
       errorMsg.textContent = msg;
@@ -727,7 +738,8 @@
       const agreed = agreeCheck.checked;
       const name = nameInput.value.trim();
       const rawPhone = phoneInput.value.trim();
-      const cleanPhone = rawPhone.replace(/[\s\-()]/g, "");
+      const digitsOnly = rawPhone.replace(/\D/g, "");
+      let formattedPhone = rawPhone;
 
       if (!agreed) {
         showError("請先勾選同意《維修服務條款與注意事項》。");
@@ -741,22 +753,35 @@
         return;
       }
 
-      if (!/^[0-9+]{8,15}$/.test(cleanPhone)) {
-        showError("請輸入正確的手機號碼（例如 0912345678）。");
-        phoneInput.focus();
-        return;
+      if (rawPhone.startsWith("09")) {
+        if (digitsOnly.length !== 10) {
+          showError("台灣手機號碼需為 10 碼（例如：0912-345678）。");
+          phoneInput.focus();
+          return;
+        }
+        formattedPhone = digitsOnly.slice(0, 4) + "-" + digitsOnly.slice(4);
+      } else {
+        if (digitsOnly.length < 7 || digitsOnly.length > 16) {
+          showError("請輸入正確的聯絡電話（國外電話請加上國碼，如 +852...）。");
+          phoneInput.focus();
+          return;
+        }
+        formattedPhone = rawPhone.replace(/\s+/g, " ");
       }
 
       const timestamp = formatNow();
       const message =
         "【送修報到與條款同意】\n" +
         "姓名：" + name + "\n" +
-        "手機：" + cleanPhone + "\n" +
+        "電話：" + formattedPhone + "\n" +
         "狀態：已詳閱並同意維修服務條款與注意事項（" + CONFIG.TERMS_VERSION + "）\n" +
         "同意時間：" + timestamp;
 
+      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
       lastMessageText = message;
-      lastLineUrl = "https://line.me/R/oaMessage/" + CONFIG.LINE_ID + "/?" + encodeURIComponent(message);
+      lastLineUrl = isMobile
+        ? "https://line.me/R/oaMessage/" + CONFIG.LINE_ID + "/?" + encodeURIComponent(message)
+        : CONFIG.LINE_PAGE_URL;
 
       previewText.textContent = message;
       fallbackBox.style.display = "block";
@@ -765,7 +790,7 @@
 
       syncToRagicIfEnabled({
         name: name,
-        phone: cleanPhone,
+        phone: formattedPhone,
         version: CONFIG.TERMS_VERSION,
         agreedAt: timestamp
       });
