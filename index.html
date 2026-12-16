@@ -9,7 +9,7 @@
     :root {
       --navy: #0f2942;
       --navy-light: #1b3f63;
-      --accent: #06c755; /* LINE Green */
+      --accent: #06c755;
       --accent-hover: #05a847;
       --warn-bg: #fff8e6;
       --warn-border: #f5c542;
@@ -37,15 +37,14 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.7;
+      line-height: 1.65;
       font-size: 15px;
     }
 
-    /* 頂部品牌區 */
     .header {
       background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
       color: #ffffff;
-      padding: 24px 18px 28px;
+      padding: 22px 16px 26px;
       text-align: center;
     }
 
@@ -56,14 +55,13 @@
       background: rgba(255, 255, 255, 0.14);
       padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .header h1 {
       margin: 0 0 6px;
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 700;
-      letter-spacing: 0.5px;
     }
 
     .header p {
@@ -74,27 +72,26 @@
 
     .version-badge {
       display: inline-block;
-      margin-top: 10px;
+      margin-top: 8px;
       font-size: 12px;
       color: #ffd970;
     }
 
     .container {
-      max-width: 720px;
+      max-width: 680px;
       margin: -14px auto 40px;
-      padding: 0 14px;
+      padding: 0 12px;
     }
 
     .card {
       background: var(--card);
       border-radius: 14px;
-      box-shadow: 0 4px 16px rgba(15, 41, 66, 0.06);
-      padding: 20px 18px;
-      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(15, 41, 66, 0.06);
+      padding: 18px 16px;
+      margin-bottom: 14px;
       border: 1px solid var(--border);
     }
 
-    /* 四條紅線快速摘要 */
     .summary-box {
       background: var(--warn-bg);
       border: 1px solid var(--warn-border);
@@ -106,9 +103,6 @@
       font-weight: 700;
       color: var(--warn-text);
       margin: 0 0 10px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
     }
 
     .summary-list {
@@ -126,62 +120,96 @@
       margin-bottom: 0;
     }
 
-    .scroll-hint {
-      text-align: center;
-      font-size: 13px;
-      color: var(--muted);
-      margin: 12px 0 4px;
-    }
-
-    .scroll-hint a {
-      color: var(--navy-light);
-      font-weight: 600;
-      text-decoration: none;
-      border-bottom: 1px dashed var(--navy-light);
-    }
-
-    /* 條文樣式 */
-    .part-heading {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--navy);
+    .part-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       border-bottom: 2px solid var(--navy);
       padding-bottom: 8px;
-      margin: 4px 0 16px;
+      margin: 2px 0 12px;
+      gap: 8px;
     }
 
-    .clause {
-      margin-bottom: 18px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid #edf2f7;
-    }
-
-    .clause:last-child {
-      margin-bottom: 0;
-      padding-bottom: 0;
-      border-bottom: none;
-    }
-
-    .clause h3 {
-      margin: 0 0 8px;
-      font-size: 15.5px;
+    .part-heading {
+      font-size: 17px;
       font-weight: 700;
+      color: var(--navy);
+      margin: 0;
+    }
+
+    .toggle-all-btn {
+      background: #edf2f7;
+      color: var(--navy);
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* 折疊條款樣式（手機友善） */
+    details.clause-item {
+      border-bottom: 1px solid #edf2f7;
+      padding: 10px 0;
+    }
+
+    details.clause-item:last-of-type {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    details.clause-item summary {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 2px 0;
+    }
+
+    details.clause-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.clause-item summary::after {
+      content: "＋";
+      font-size: 16px;
+      color: var(--muted);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    details.clause-item[open] summary::after {
+      content: "－";
       color: var(--navy);
     }
 
-    .clause ol,
-    .clause ul {
-      margin: 0;
-      padding-left: 20px;
-    }
-
-    .clause li {
-      margin-bottom: 7px;
+    .clause-body {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border-radius: 8px;
+      font-size: 13.5px;
       color: #2d3748;
-      font-size: 14px;
     }
 
-    .clause li:last-child {
+    .clause-body ol,
+    .clause-body ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .clause-body li {
+      margin-bottom: 6px;
+    }
+
+    .clause-body li:last-child {
       margin-bottom: 0;
     }
 
@@ -190,9 +218,8 @@
       font-weight: 600;
     }
 
-    /* 門市資訊 */
     .store-info {
-      font-size: 14px;
+      font-size: 13.5px;
       color: #2d3748;
     }
 
@@ -214,8 +241,8 @@
       background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 13px;
+      padding: 8px 10px;
+      font-size: 12.5px;
       color: var(--muted);
       margin-top: 6px;
     }
@@ -226,16 +253,16 @@
     }
 
     .form-title {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
       color: var(--navy);
       margin: 0 0 6px;
     }
 
     .form-subtitle {
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--muted);
-      margin: 0 0 18px;
+      margin: 0 0 14px;
     }
 
     .checkbox-wrap {
@@ -245,8 +272,8 @@
       background: #f0f6ff;
       border: 1px solid #c6dcf8;
       border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 18px;
+      padding: 11px 12px;
+      margin-bottom: 16px;
       cursor: pointer;
     }
 
@@ -260,21 +287,21 @@
     }
 
     .checkbox-wrap span {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       color: var(--navy);
-      line-height: 1.5;
+      line-height: 1.45;
     }
 
     .form-group {
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .form-group label {
       display: block;
       font-size: 14px;
       font-weight: 600;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       color: var(--text);
     }
 
@@ -287,11 +314,10 @@
     .form-group input[type="tel"] {
       width: 100%;
       padding: 12px 14px;
-      font-size: 16px; /* 防止 iOS 自動縮放 */
+      font-size: 16px;
       border: 1.5px solid #cbd5e1;
       border-radius: 10px;
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
       background: #ffffff;
     }
 
@@ -318,7 +344,7 @@
       color: #ffffff;
       border: none;
       border-radius: 12px;
-      padding: 15px 18px;
+      padding: 14px 16px;
       font-size: 16px;
       font-weight: 700;
       cursor: pointer;
@@ -327,15 +353,10 @@
       justify-content: center;
       gap: 8px;
       box-shadow: 0 4px 12px rgba(6, 199, 85, 0.28);
-      transition: background-color 0.2s, transform 0.1s;
     }
 
     .btn-line:hover {
       background-color: var(--accent-hover);
-    }
-
-    .btn-line:active {
-      transform: scale(0.99);
     }
 
     .btn-secondary {
@@ -351,11 +372,10 @@
       margin-top: 10px;
     }
 
-    /* 防呆備用面板（新好友若被 LINE 清空預填文字時可用） */
     .fallback-box {
       display: none;
-      margin-top: 18px;
-      padding: 16px;
+      margin-top: 16px;
+      padding: 14px;
       background: #f0fdf4;
       border: 1.5px solid #86efac;
       border-radius: 12px;
@@ -364,12 +384,12 @@
     .fallback-box h4 {
       margin: 0 0 6px;
       color: #166534;
-      font-size: 15px;
+      font-size: 14.5px;
     }
 
     .fallback-box p {
       margin: 0 0 10px;
-      font-size: 13.5px;
+      font-size: 13px;
       color: #15803d;
     }
 
@@ -388,7 +408,7 @@
       text-align: center;
       font-size: 12px;
       color: var(--muted);
-      margin-top: 20px;
+      margin-top: 18px;
     }
   </style>
 </head>
@@ -397,13 +417,13 @@
   <header class="header">
     <div class="brand-tag">Apple IRP 獨立維修中心</div>
     <h1>JRS 金日鑫｜維修服務條款</h1>
-    <p>請詳細閱讀並同意放棄審閱期，滑至頁面最下方填寫資料完成報到</p>
+    <p>請詳閱重點並同意放棄審閱期，填寫資料後前往 LINE 完成報到</p>
     <div class="version-badge">條款版本：v2026.12 ｜ 最後更新：2026/12/15</div>
   </header>
 
   <main class="container">
 
-    <!-- 關鍵重點摘要 -->
+    <!-- 4 大重點摘要（常駐展開） -->
     <section class="card summary-box">
       <h2 class="summary-title">⚠️ 送修前必看 4 大重點摘要</h2>
       <ul class="summary-list">
@@ -412,170 +432,141 @@
         <li><strong>零件與保固：</strong>更換之故障舊零件轉歸本公司所有恕不返還；修復後同一問題保固 <strong>90 天</strong>（保固貼紙損毀視同過保）。</li>
         <li><strong>逾期保管與處分：</strong>通知報價或取件逾 <strong>14 天</strong>未回覆／未取回，每日酌收保管費 <strong>NT$ 500 元</strong>；逾 <strong>30 天</strong>本公司得逕行處分抵償。</li>
       </ul>
-      <div class="scroll-hint">
-        請詳閱下方完整條款並滑至底部填寫送修資料（<a href="#checkin-form">快速前往報到區 ↓</a>）
+    </section>
+
+    <!-- 完整條款（手機折疊式，點擊展開） -->
+    <section class="card">
+      <div class="part-header-row">
+        <h2 class="part-heading">完整維修服務條款（點擊展開）</h2>
+        <button type="button" class="toggle-all-btn" id="toggleAllBtn">全部展開</button>
       </div>
-    </section>
 
-    <!-- 第一部分：完整條款 -->
-    <section class="card">
-      <h2 class="part-heading">第一部分：維修服務條款與免責聲明</h2>
-
-      <article class="clause">
-        <h3>一、總則與電子同意效力</h3>
-        <ol>
-          <li><strong>適用範圍：</strong>本條款適用於委託 <strong>JRS 金日鑫｜Apple IRP 獨立維修中心</strong>（以下簡稱「本公司」）進行檢測、硬體維修、零件更換、清潔保養或主機板晶片級修復之所有設備與客戶。</li>
-          <li><strong>電子同意效力：</strong>客戶於本頁面勾選同意並透過 LINE 官方帳號傳送報到／確認訊息、點擊「同意維修」按鈕，或簽署紙本維修單者，即代表已詳細閱讀、充分瞭解並同意放棄契約審閱期，與親筆簽署紙本契約具同等法律效力；LINE 對話紀錄與時間戳記將作為雙方合意之正式憑證。</li>
-          <li><strong>所有權擔保：</strong>客戶保證為送修設備之合法所有權人或已取得合法授權；倘因設備所有權爭議、租賃／公司資產未經授權處置或涉入不法情事所衍生之法律責任，概由客戶自行承擔，本公司得配合警政及司法機關依法辦理。</li>
-          <li><strong>條款適用版本：</strong>個別案件適用之條款以客戶送修或同意維修當時公告之版本為準；本線上詳版與門市維修單互為補充，均為完整契約之一部。</li>
-        </ol>
-      </article>
-
-      <article class="clause">
-        <h3>二、檢測、報價與費用規範</h3>
-        <ol>
-          <li><strong>先檢測後報價：</strong>本公司將先進行硬體檢測並告知故障狀況與報價，經客戶明確同意後始進行正式施工。</li>
-          <li><strong>檢測費與拒修規範：</strong><span class="highlight">維修未成功不收維修費；惟檢測作業酌收檢測費新台幣 1,000～1,500 元（依機型拆解難度與主機板排查深度定價），檢測後客戶拒修（不同意維修）者亦同。</span>若客戶同意並完成本次維修，檢測費依報價內容辦理或折抵。</li>
-          <li><strong>報價有效期與逾期：</strong>自本公司通知報價日起逾 14 天未回覆是否維修且未取回設備者，將依第九條規定起算保管費；逾期回覆者，本公司保留因零件匯率與庫存波動重新報價之權利。</li>
-          <li><strong>維修中發現次發性或隱藏故障：</strong>設備送修時若處於「無法開機」、「無畫面」、「嚴重進水」或「主機板短路」狀態，拆修前客觀上無法預先測試螢幕、鍵盤、觸控板、電池、揚聲器、無線網路、鏡頭、Touch ID 或各連接埠是否正常。修復主要故障後若進一步檢測出其他連帶損壞，本公司將暫停額外施工並再次說明報價，絕不擅自收費；若不追加維修，仍須依原同意內容結清已完成之維修費用。</li>
-          <li><strong>中途取消與專案訂料：</strong>同意維修並進入施工後若單方面要求取消，本公司得依已投入之工時與耗材酌收必要處理費（最低不低於檢測費標準）。凡屬專案代訂之特殊規格零件、原廠調料或海外調貨料件，經同意下單並支付訂金後，除零件瑕疵或無法供貨外，恕不接受取消或退還訂金。</li>
-          <li><strong>稅務與發票：</strong>報價稅務依現場及 LINE 報價說明為準；如需開立統一編號或發票，請務必於同意維修時或結帳前主動告知。</li>
-        </ol>
-      </article>
-
-      <article class="clause">
-        <h3>三、硬體維修範圍、零件來源與舊件歸屬</h3>
-        <ol>
-          <li><strong>純硬體服務界線：</strong><span class="highlight">本公司僅提供硬體檢測與維修服務，不涉及任何軟體授權、作業系統以外之應用程式安裝、破解或操作教學。</span>因系統更新異常、第三方軟體衝突、商業授權失效或設定錯誤所致問題，均非本公司服務與保固範圍。</li>
-          <li><strong>零件選項透明化：</strong>本公司具備 Apple 獨立維修中心（IRP）資格，並提供晶片級主機板維修與多元零件方案。實際採用之零件類別（Apple 原廠零件、副廠全新件、原廠拆機良品或主機板晶片級修復）將於報價時明確告知，經同意後施工。</li>
-          <li><strong>更換故障零件歸屬（不返還）：</strong><span class="highlight">凡經本公司更換下來之所有故障舊零件，其所有權即轉為本公司所有，恕無法返還（將統一依原廠規範繳回、環保回收或保密銷毀處理）。</span></li>
-          <li><strong>原廠保固與功能提示：</strong>選擇主機板晶片級維修、非原廠零件更換或進水機修復時，可能影響 Apple 官方有限保固、AppleCare+ 資格或官方 Trade In 換購價值。部分與序號綁定之零件（如原彩顯示 True Tone、Touch ID 等）於更換非原廠配對零件或主機板後，可能出現輔助功能受限或系統提示，本公司將於報價時盡可能事先告知。</li>
-        </ol>
-      </article>
-
-      <article class="clause">
-        <h3>四、資料安全、個人資料保護與密碼規範</h3>
-        <ol>
-          <li><strong>資料備份義務與免責：</strong><span class="highlight">送修前請務必自行完成所有重要資料備份。檢測及維修過程可能因硬體故障惡化、供電異常、系統重置或韌體回復造成資料損毀或清除，本公司無法保留或代為備份，任何資料損失或衍生營業損失須由客戶自行承擔，本公司概不負賠償責任。</span></li>
-          <li><strong>現代 Mac 焊死式儲存架構：</strong>Apple Silicon（M 系列晶片）及 T2 安全晶片機型之 SSD 儲存顆粒直接焊接於主機板上並採硬體加密。主機板維修雖會盡力保留原機資料，但若儲存區域、CPU 或加密線路已受損，或必須執行 DFU 回復（Restore）方能驗證修復，機內資料客觀上將無法保留或獨立拆出讀取。</li>
-          <li><strong>個資保護與開機密碼：</strong>客戶提供之姓名、電話、開機密碼等資料僅供本次維修聯絡、完修功能檢測與系統校準使用，本公司依《個人資料保護法》妥善保管，嚴禁人員於非必要範圍內瀏覽、複製或外流任何檔案。<span class="highlight">開機密碼強烈建議於取件後自行立即變更</span>（亦可預先建立維修專用標準測試帳號）。若拒絕提供密碼且未設測試帳號，本公司僅能就外部通電與開機畫面進行有限度測試。進行 Apple IRP 原廠零件配對時，依原廠規範須暫時關閉「尋找我的 Mac」。</li>
-        </ol>
-      </article>
-
-      <article class="clause">
-        <h3>五、高風險機型、無法恢復原狀與不可抗力免責</h3>
-        <ol>
-          <li><strong>無法恢復原狀免責：</strong><span class="highlight">送修前故障原因不明之機器（含不開機、反覆重開、暗病、重度短路或泡水受潮），檢測後如故障嚴重無法維修或客戶拒修，不一定能恢復原狀；就非可歸責於本公司之情形，本公司不負賠償責任。</span></li>
-          <li><strong>進水／受潮／液體滲入機型：</strong>液體會造成主機板焊點氧化、銅箔斷裂與晶片底部隱性腐蝕，且腐蝕具延續性。進水機送修前即使「暫時可開機」，於拆機斷電、清潔除鏽或量測排查過程中，可能因鬆動既有脆弱焊點而轉為完全無法開機或故障擴大，客戶不得要求恢復至送修前之不穩定狀態。</li>
-          <li><strong>主機板短路與電池膨脹機型：</strong>多層主機板內部板層若已擊穿，可能存在不可逆物理損壞；曾歷經重度短路或進水之主機板，長期壽命可能與全新出廠件有所差異。電池膨脹可能已於送修前頂壓機殼、觸控板、鍵盤或面板造成變形與排線暗傷，更換新電池後未必能 100% 恢復平整；拆卸嚴重黏合之膨脹電池若導致既有受損排線斷裂，本公司將拍照存證並另行說明。</li>
-          <li><strong>封膠螢幕、老化結構與他廠拆修機型：</strong>iMac 封膠玻璃、超薄無邊框面板、受熱脆化卡榫轉軸、既有摔傷凹陷裂痕之設備，於必要拆裝過程中存在既有暗裂顯現或脆化件斷裂之自然風險，本公司盡善良管理人注意義務操作，但不對老化或既有外傷衍生之結構損壞負責。曾經他廠或個人拆修之設備，若有既有螺絲缺件、滑牙、飛線、焊盤脫落或零件不符情形，本公司將拍照紀錄，對前次拆修遺留問題不負連帶責任。</li>
-          <li><strong>非原廠配件與貼膜：</strong>送修前請自行取下保護殼、鍵盤膜、轉接頭、SD 卡、USB 接收器、磁吸防窺片等配件，未取下者本公司不負保管與遺失責任。維修拆裝或高溫作業可能導致既有的螢幕保護貼、包膜或貼紙受損或必須移除，恕不提供復原或補償。</li>
-          <li><strong>不可抗力免責：</strong><span class="highlight">因天災（地震、颱風、水災等）、火災、竊盜、停電或其他不可抗力因素致機器毀損滅失者，本公司不負賠償責任。</span></li>
-        </ol>
-      </article>
-
-      <article class="clause">
-        <h3>六、維修工期與停機免責</h3>
-        <ol>
-          <li>本公司告知之維修時間（如 1–3 個工作天或待料 7–14 個工作天）均為經驗預估時間，不含例假日、國定假日及商場館休日。</li>
-          <li>如遇特殊晶片／原廠零件缺料、海關清關延誤、多層主機板除錯或長時間燒機穩定度測試致工期延長，本公司將主動透過 LINE 更新進度。</li>
-          <li>維修期間不提供代用機，本公司亦不對設備停用所衍生之工作延誤、專案違約、交通往返或間接營業損失負擔賠償責任。</li>
-        </ol>
-      </article>
-
-      <article class="clause">
-        <h3>七、保固期間、責任上限與除外條款</h3>
-        <ol>
-          <li><strong>保固期間與起算：</strong><span class="highlight">修復後針對「同一故障問題」或「本次更換之該特定零件」，提供保固 90 天。保固自取件日起算；惟自本公司通知取件日起逾 7 天未領取者，即改自「通知取件日」起算 90 天</span>（特殊專案另有約定者，以 LINE 報價紀錄或維修單為準）。</li>
-          <li><strong>責任上限：</strong><span class="highlight">保固期內同一問題復發且經確認無法二次修復者，退回該項維修費用，並以此為最高賠償上限，不負其他相關責任。</span></li>
-          <li><strong>保固失效與除外條款：</strong>
-            <ul>
-              <li><strong>保固貼紙損毀或私自拆修：</strong>機內或零件上之保固貼紙遭撕毀、破損、塗改，或保固期內經由客戶自行／委託第三方拆機改裝者，視同立即過保。</li>
-              <li><strong>非原維修部位新故障：</strong>其他功能模組或電路區域日後自然發生之新故障。</li>
-              <li><strong>人為外力與環境侵害：</strong>摔落、碰撞、重壓（面板壓裂、漏液、機身變形）、再次進水、試紙變色、受潮氧化、蟲蟻入侵或嚴重油煙粉塵堆積。</li>
-              <li><strong>不當供電：</strong>使用非原廠認證或品質不良之充電器、線材、擴充埠或電壓突波致供電線路燒毀。</li>
-              <li><strong>進水機限制：</strong>進水機僅針對本次更換之全新獨立零件或明確修復之單一線路保固，不含主機板其餘受潮區域後續衍生之新故障。</li>
-              <li><strong>軟體與消耗品：</strong>系統軟體問題、誤刪檔案或電池充放電循環之自然衰退。</li>
-            </ul>
-          </li>
-          <li><strong>保固檢修運費：</strong>保固期內送回檢修之往返交通或寄送運費原則由客戶負擔；若經確認為交機 7 日內之施工疏失，運費由本公司吸收。</li>
-        </ol>
-      </article>
-
-      <article class="clause">
-        <h3>八、取件憑證、驗機、寄送與付款規範</h3>
-        <ol>
-          <li><strong>取件憑證與冒領免責：</strong>現場取件以「取件聯」或本中心 LINE 報到對話紀錄為主；無取件聯者須出示本人有效身分證件核對簽收（親友代領請提前於 LINE 告知並出示證件）。若遺失取件聯致設備遭冒領，由客戶自行負責。</li>
-          <li><strong>款項結清：</strong>請於現場驗機完成時或寄送出貨前全額結清款項（支援現金、轉帳或門市現場公告之支付方式）。款項未結清前，本公司得依法行使留置權暫緩交付設備。</li>
-          <li><strong>現場驗機：</strong>取件時請務必於現場核對機身序號與外觀，並當面測試開機、顯示、充電、鍵盤、觸控板、音效、網路及本次修復項目；攜離門市後就顯而易見之外觀刮傷、凹損或面板破裂爭議，恕難認定責任歸屬。</li>
-          <li><strong>郵寄／快遞規範：</strong>寄送送修請務必以防撞包材與堅固紙箱妥善包裝，運送途中包裝不當所致摔損本公司概不負責（收件開箱均全程錄影）。完修寄回包裹請於收件時<strong>一鏡到底全程錄影開箱並即時測試</strong>；如發現運送損壞，請於簽收後 <strong>24 小時內</strong>提供完整開箱影片透過 LINE 聯繫本公司協助向物流申訴，逾期恕難受理。</li>
-        </ol>
-      </article>
-
-      <article class="clause">
-        <h3>九、逾期未回覆／未取件保管費與處分條款</h3>
-        <ol>
-          <li><strong>14 天免費通知／保管期：</strong>自本公司透過 LINE 或電話通知報價或通知取件（含完修取件及不修取回）之日起，提供 14 天免費回覆與保管期間。</li>
-          <li><strong>每日 500 元保管費：</strong><span class="highlight">自通知取件或通知報價日起逾 14 天未回覆、或未前來取回者，自第 15 天起酌收保管費每日新台幣 500 元（伍佰元）。</span>（若有出國、出差等不可避免因素，請務必於 14 天內主動透過 LINE 聯繫另行約定。）</li>
-          <li><strong>逾 30 天逕行處分：</strong><span class="highlight">自通知取件或通知報價日起逾 30 天仍未取回者，視為客戶放棄該設備及機內資料之所有權，本公司得不經另行通知逕行處分（留置、變賣、折抵或清除資料後報廢回收），所得款項抵償修理費、檢測費及保管費，客戶不得異議或請求賠償。</span></li>
-        </ol>
-      </article>
-
-      <article class="clause">
-        <h3>十、準據法與管轄法院</h3>
-        <ol>
-          <li>本條款之解釋與適用均以中華民國法律為準據法。若因維修服務發生任何爭議，雙方同意優先秉持誠信原則協商解決；協商不成而涉訟時，雙方合意以<strong>臺灣臺北地方法院</strong>為第一審管轄法院。</li>
-        </ol>
-      </article>
-    </section>
-
-    <!-- 第二部分：同意後注意事項 -->
-    <section class="card">
-      <h2 class="part-heading">第二部分：送修與同意維修後的注意事項</h2>
-      <div class="clause">
-        <ol>
-          <li><strong>保持 LINE 通知開啟：</strong>完成檢測報價、調料進度變動、主機板修好後發現次發性故障或完修燒機測試完成，我們皆會主動透過 LINE 官方帳號（@GOLDS3）通知您，不須反覆查詢。</li>
-          <li><strong>留意 14 天回覆與取件期限：</strong>收到報價或完修通知後請儘速於 14 天內回覆或安排取件（或改約寄送），避免產生每日 500 元保管費，並確保 90 天保固期自取件日起完整計算。</li>
-          <li><strong>取件當天請預留 5–10 分鐘現場驗機：</strong>攜帶紙本取件聯（或出示 LINE 對話並帶證件），現場開機測試確認功能與外觀無誤後再安心帶走。</li>
-          <li><strong>完修取回後的三個重要動作：</strong>
-            <ul>
-              <li><strong>立即變更開機密碼：</strong>送修期間若有提供個人登入密碼，取回後請第一時間自行變更。</li>
-              <li><strong>立刻備份重要資料：</strong>進水修復或主機板大修之設備，強烈建議取回後立即進行完整備份。</li>
-              <li><strong>保護保固貼紙並使用合格充電器：</strong>保固期間請勿自行拆機或撕除機內保固貼紙；平時請使用原廠或具 BSMI／PD 安全認證之變壓器，避免充電晶片再次受損。</li>
-            </ul>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- 門市資訊 -->
-    <section class="card">
-      <h2 class="part-heading">門市營業與聯絡資訊</h2>
-      <div class="store-info">
-        <p><strong>📍 營業地點：</strong>台北市中正區市民大道三段8號（光華數位新天地 1 樓 B06 櫃位）<br />
-        <a href="https://maps.app.goo.gl/BkUfGsEHXpCKakBN9?g_st=ipc" target="_blank" rel="noopener">👉 點此開啟 Google 地圖導航</a></p>
-        <p><strong>📞 聯絡電話：</strong><a href="tel:0223515582">02-2351-5582</a></p>
-        <p><strong>💬 官方 LINE：</strong>@GOLDS3</p>
-        <p><strong>🕒 營業時間：</strong><br />
-          週一至週六 12:00 – 20:00<br />
-          週日 12:00 – 18:00
-        </p>
-        <div class="closed-dates">
-          <strong>※ 每個月最後一個星期二為光華商場整棟館休</strong><br />
-          2026 年館休日期：1/27、3/31、4/28、5/26、6/30、7/28、8/25、9/29、10/27、11/24、12/29
+      <details class="clause-item">
+        <summary>一、總則與電子同意效力</summary>
+        <div class="clause-body">
+          <ol>
+            <li><strong>適用範圍：</strong>本條款適用於委託 <strong>JRS 金日鑫｜Apple IRP 獨立維修中心</strong>（以下簡稱「本公司」）進行檢測、硬體維修、零件更換、清潔保養或主機板晶片級修復之所有設備與客戶。</li>
+            <li><strong>電子同意效力：</strong>客戶於本頁面勾選同意並透過 LINE 官方帳號傳送報到／確認訊息、點擊「同意維修」按鈕，或簽署紙本維修單者，即代表已詳細閱讀、充分瞭解並同意放棄契約審閱期，與親筆簽署紙本契約具同等法律效力；LINE 對話紀錄與時間戳記將作為雙方合意之正式憑證。</li>
+            <li><strong>所有權擔保：</strong>客戶保證為送修設備之合法所有權人或已取得合法授權；倘因所有權爭議或涉入不法情事所衍生之法律責任，概由客戶自行承擔。</li>
+            <li><strong>條款適用版本：</strong>個別案件適用之條款以客戶送修或同意維修當時公告之版本為準；本線上詳版與門市維修單互為補充。</li>
+          </ol>
         </div>
-      </div>
+      </details>
+
+      <details class="clause-item">
+        <summary>二、檢測、報價與費用規範</summary>
+        <div class="clause-body">
+          <ol>
+            <li><strong>先檢測後報價：</strong>本公司將先進行硬體檢測並告知故障狀況與報價，經客戶明確同意後始進行正式施工。</li>
+            <li><strong>檢測費與拒修規範：</strong><span class="highlight">維修未成功不收維修費；惟檢測作業酌收檢測費新台幣 1,000～1,500 元（依機型拆解難度與主機板排查深度定價），檢測後客戶拒修（不同意維修）者亦同。</span>若同意並完成本次維修，檢測費依報價內容辦理或折抵。</li>
+            <li><strong>報價有效期與逾期：</strong>自通知報價日起逾 14 天未回覆是否維修且未取回設備者，依第九條起算保管費；逾期回覆者，本公司保留因零件匯率與庫存波動重新報價之權利。</li>
+            <li><strong>次發性或隱藏故障：</strong>送修時若處於無法開機、無畫面或嚴重進水狀態，拆修前無法預先測試其餘周邊。修復主要故障後若檢出其他連帶損壞，本公司將暫停額外施工並再次說明報價，絕不擅自收費；若不追加維修，仍須結清已完成之維修費用。</li>
+            <li><strong>中途取消與專案訂料：</strong>同意施工後單方面取消，本公司得依已投入工時與耗材酌收必要處理費（最低不低於檢測費）。專案代訂之特殊規格／原廠／海外料件經同意下單並付訂後，除零件瑕疵或無法供貨外，恕不接受取消或退訂。</li>
+            <li><strong>稅務與發票：</strong>報價稅務依現場及 LINE 報價說明為準；如需開立統編或發票，請於同意維修時或結帳前主動告知。</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="clause-item">
+        <summary>三、純硬體服務、零件來源與舊件歸屬</summary>
+        <div class="clause-body">
+          <ol>
+            <li><strong>純硬體服務界線：</strong><span class="highlight">本公司僅提供硬體檢測與維修服務，不涉及任何軟體授權、作業系統以外之應用程式安裝、破解或操作教學。</span></li>
+            <li><strong>零件選項透明化：</strong>本公司具備 Apple IRP 獨立維修中心資格，並提供主機板晶片級維修與多元零件方案，實際採用之零件類別皆於報價時明確告知。</li>
+            <li><strong>更換故障零件歸屬（不返還）：</strong><span class="highlight">凡經本公司更換下來之所有故障舊零件，其所有權即轉為本公司所有，恕無法返還（依原廠繳回、環保回收或保密銷毀處理）。</span></li>
+            <li><strong>原廠保固與功能提示：</strong>選擇主機板晶片級維修、非原廠零件或進水機修復時，可能影響 Apple 官方保固、AppleCare+ 或官方 Trade In 資格；部分序號綁定功能（如 True Tone、Touch ID 等）更換非原廠配對件後可能受限或出現提示，本公司將於報價時盡可能事先告知。</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="clause-item">
+        <summary>四、資料安全、個資保護與開機密碼</summary>
+        <div class="clause-body">
+          <ol>
+            <li><strong>資料備份義務與免責：</strong><span class="highlight">送修前請務必自行完成所有重要資料備份。檢測及維修過程可能造成資料損毀或因重置而清除，本公司無法保留或代為備份，任何資料損失須由客戶自行承擔。</span></li>
+            <li><strong>現代 Mac 焊死式儲存架構：</strong>Apple Silicon（M 系列）及 T2 晶片機型之 SSD 焊接於主機板上並採硬體加密；若儲存區、CPU 或加密線路受損，或必須執行 DFU 回復，機內資料客觀上將無法保留或單獨拆出讀取。</li>
+            <li><strong>個資保護與密碼：</strong>姓名、電話、開機密碼等僅供本次維修聯絡與檢測使用，本公司依《個人資料保護法》妥善保管。<span class="highlight">開機密碼強烈建議於取件後自行立即變更。</span>進行 Apple IRP 原廠零件配對時，依原廠規範須暫時關閉「尋找我的 Mac」。</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="clause-item">
+        <summary>五、高風險機型、無法恢復原狀與不可抗力</summary>
+        <div class="clause-body">
+          <ol>
+            <li><strong>無法恢復原狀免責：</strong><span class="highlight">送修前故障原因不明之機器，檢測後如故障嚴重無法維修或客戶拒修，不一定能恢復原狀；就非可歸責於本公司之情形，本公司不負賠償責任。</span></li>
+            <li><strong>進水／受潮機型：</strong>液體腐蝕具延續性，進水機送修前即使暫時可開機，於拆機斷電或清潔除鏽過程中可能因脆弱焊點鬆動而轉為無法開機，客戶不得要求恢復至送修前之不穩定狀態。</li>
+            <li><strong>主機板短路與電池膨脹：</strong>重度短路或進水之主機板長期壽命可能與全新件有異；膨脹電池可能已頂壓機殼或拉扯排線，更換新電池後既有變形未必能 100% 復原。</li>
+            <li><strong>封膠螢幕、老化結構與他廠拆修：</strong>封膠玻璃、受熱脆化卡榫轉軸、既有摔傷裂痕設備於拆裝時存在既有暗裂顯現之自然風險；曾經他廠拆修遺留之缺件、滑牙或飛線問題，本公司拍照紀錄但不負連帶責任。</li>
+            <li><strong>非原廠配件與貼膜：</strong>送修前請自行取下保護殼、鍵盤膜、轉接頭、SD 卡等外接配件；維修拆裝可能導致螢幕保護貼或機身包膜受損，恕不補償。</li>
+            <li><strong>不可抗力免責：</strong><span class="highlight">因天災、火災、竊盜、停電等不可抗力因素致機器毀損滅失者，本公司不負賠償責任。</span></li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="clause-item">
+        <summary>六、維修工期與停機免責</summary>
+        <div class="clause-body">
+          <ol>
+            <li>告知之維修時間均為經驗預估工作天，不含例假日、國定假日及商場館休日。</li>
+            <li>遇原廠／特殊晶片缺料、海關清關延誤或長時間燒機測試致工期延長，將主動透過 LINE 更新進度。</li>
+            <li>維修期間不提供代用機，亦不對設備停用所衍生之工作延誤或間接營業損失負擔賠償責任。</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="clause-item">
+        <summary>七、保固 90 天、責任上限與除外條款</summary>
+        <div class="clause-body">
+          <ol>
+            <li><strong>保固期間：</strong><span class="highlight">修復後同一問題或本次更換之該特定零件提供保固 90 天，自取件日起算（通知取件後逾 7 天未領，改自通知取件日起算）。</span></li>
+            <li><strong>責任上限：</strong><span class="highlight">保固內同一問題無法二次修復者，退回該項維修費，不負其他相關責任。</span></li>
+            <li><strong>除外條款：</strong>保固貼紙損毀或私自／委外拆修視同過保；非原維修部位新故障、人為摔壓撞擊、再次進水受潮、不當供電（劣質充電器）、進水機其餘區域後續氧化、軟體問題及電池自然衰退，皆不在保固範圍內。</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="clause-item">
+        <summary>八、取件憑證、現場驗機與寄送規範</summary>
+        <div class="clause-body">
+          <ol>
+            <li><strong>取件憑證：</strong>取件以「取件聯」或本中心 LINE 報到紀錄為主，無取件聯須出示有效證件；若遺失取件聯遭冒領，由客戶自行負責。</li>
+            <li><strong>驗機與結清：</strong>請於現場驗機確認序號、外觀與基本功能後結清款項；攜離門市後就顯而易見之外觀刮傷或面板破裂爭議，恕難認定歸責。</li>
+            <li><strong>寄送規範：</strong>寄送送修請妥善包裝（收件開箱全程錄影）；完修寄回包裹請於收件時<strong>一鏡到底全程錄影開箱</strong>，若有運送損壞請於簽收後 24 小時內提供影片聯繫協助申訴。</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="clause-item">
+        <summary>九、逾期未回覆／未取件保管費與處分</summary>
+        <div class="clause-body">
+          <ol>
+            <li><span class="highlight">自通知取件或報價後逾 14 天未回覆、未取回者，酌收保管費每日新台幣 500 元（伍佰元）。</span></li>
+            <li><span class="highlight">逾 30 天仍未取回者，本公司得逕行處分，所得抵償修理及保管費，客戶不得異議或請求賠償。</span></li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="clause-item">
+        <summary>十、準據法與同意維修後注意事項</summary>
+        <div class="clause-body">
+          <ol>
+            <li>本條款以中華民國法律為準據法，如涉訟合意以<strong>臺灣臺北地方法院</strong>為第一審管轄法院。</li>
+            <li><strong>同意後提醒：</strong>請保持 LINE 通知開啟以利確認報價或取件；取件當天請預留 5–10 分鐘現場驗機；完修取回後建議立即變更開機密碼並備份資料，且使用原廠或通過 BSMI／PD 認證之合格充電器。</li>
+          </ol>
+        </div>
+      </details>
     </section>
 
     <!-- 個人資料與送出報到表單 -->
     <section class="card form-card" id="checkin-form">
       <h2 class="form-title">✍️ 同意條款並填寫送修報到資料</h2>
-      <p class="form-subtitle">填寫完成後點擊按鈕，系統將自動開啟 JRS 金日鑫 LINE 官方帳號並帶入您的報到資訊，按下傳送即完成報到（故障狀況將由現場人員與您核對後建檔）。</p>
+      <p class="form-subtitle">填寫後點按鈕將自動開啟 JRS 金日鑫 LINE 並帶入報到資訊，按下傳送即完成報到（故障狀況由現場人員與您核對建檔）。</p>
 
       <form id="repairForm" novalidate>
         <label class="checkbox-wrap" for="agreeCheck">
           <input type="checkbox" id="agreeCheck" required />
-          <span>我已詳細閱讀、充分瞭解、同意放棄審閱期，並完全同意上述完整《維修服務條款與注意事項》（v2026.12）。</span>
+          <span>我已詳細閱讀、同意放棄審閱期，並完全同意上述《維修服務條款與注意事項》（v2026.12）。</span>
         </label>
 
         <div class="form-group">
@@ -595,13 +586,31 @@
         </button>
       </form>
 
-      <!-- 防呆面板：避免未加好友的新客人在跳轉後文字被清空 -->
+      <!-- 新好友防呆面板 -->
       <div id="fallbackBox" class="fallback-box">
         <h4>📋 已為您複製報到文字，正在開啟 LINE...</h4>
-        <p>若您是<strong>首次加入好友</strong>，進入聊天室後若輸入框未自動帶入文字，請直接在對話框「貼上並傳送」即可完成報到！</p>
+        <p>若您是<strong>首次加入好友</strong>，進入聊天室後若輸入框未自動帶入文字，請直接在對話框「貼上並傳送」即可！</p>
         <div id="previewText" class="preview-text"></div>
-        <button type="button" class="btn-line" id="reopenLineBtn">重新開啟 LINE（@GOLDS3）</button>
+        <button type="button" class="btn-line" id="reopenLineBtn">重新開啟 LINE（JRS 金日鑫）</button>
         <button type="button" class="btn-secondary" id="copyAgainBtn">再次複製上方報到文字</button>
+      </div>
+    </section>
+
+    <!-- 門市資訊 -->
+    <section class="card">
+      <div class="part-header-row">
+        <h2 class="part-heading">門市營業與聯絡資訊</h2>
+      </div>
+      <div class="store-info">
+        <p><strong>📍 營業地點：</strong>台北市中正區市民大道三段8號（光華數位新天地 1 樓 B06 櫃位）<br />
+        <a href="https://maps.app.goo.gl/BkUfGsEHXpCKakBN9?g_st=ipc" target="_blank" rel="noopener">👉 點此開啟 Google 地圖導航</a></p>
+        <p><strong>📞 聯絡電話：</strong><a href="tel:0223515582">02-2351-5582</a></p>
+        <p><strong>💬 官方 LINE：</strong><a href="https://page.line.me/qzs8714g" target="_blank" rel="noopener">點此加入 JRS 金日鑫官方帳號</a></p>
+        <p><strong>🕒 營業時間：</strong>週一至週六 12:00–20:00 ｜ 週日 12:00–18:00</p>
+        <div class="closed-dates">
+          <strong>※ 每個月最後一個星期二為光華商場整棟館休</strong><br />
+          2026 年館休日期：1/27、3/31、4/28、5/26、6/30、7/28、8/25、9/29、10/27、11/24、12/29
+        </div>
       </div>
     </section>
 
@@ -612,15 +621,25 @@
   </main>
 
   <script>
-    // =========================================================
-    // 系統設定區（未來第二階段串接 Ragic 只需填入 WEBHOOK_URL）
-    // =========================================================
     const CONFIG = {
-      LINE_ID: "@GOLDS3",
+      LINE_ID: "@qzs8714g",
       TERMS_VERSION: "v2026.12",
-      // 第二階段（升級自動寫入 Ragic）：將 Google Apps Script 或 Vercel API 網址填在下方引號內即可啟用
+      // 第二階段升級串接 Ragic 時填入 Webhook 網址即可
       RAGIC_WEBHOOK_URL: ""
     };
+
+    // 全部展開 / 收合按鈕
+    const toggleAllBtn = document.getElementById("toggleAllBtn");
+    const allDetails = document.querySelectorAll("details.clause-item");
+    let isAllOpen = false;
+
+    toggleAllBtn.addEventListener("click", function () {
+      isAllOpen = !isAllOpen;
+      allDetails.forEach((el) => {
+        el.open = isAllOpen;
+      });
+      toggleAllBtn.textContent = isAllOpen ? "全部收合" : "全部展開";
+    });
 
     const form = document.getElementById("repairForm");
     const agreeCheck = document.getElementById("agreeCheck");
@@ -664,7 +683,6 @@
           return true;
         }
       } catch (e) {}
-      // 備用複製法（相容舊版 iOS / LINE 內建瀏覽器）
       try {
         const textarea = document.createElement("textarea");
         textarea.value = text;
@@ -681,7 +699,6 @@
       }
     }
 
-    // 第二階段背景寫入 Ragic 的預留函式（不阻塞 LINE 跳轉）
     function syncToRagicIfEnabled(payload) {
       if (!CONFIG.RAGIC_WEBHOOK_URL) return;
       try {
@@ -739,14 +756,11 @@
       lastMessageText = message;
       lastLineUrl = "https://line.me/R/oaMessage/" + CONFIG.LINE_ID + "/?" + encodeURIComponent(message);
 
-      // 1. 顯示備用防呆面板
       previewText.textContent = message;
       fallbackBox.style.display = "block";
 
-      // 2. 預先複製到剪貼簿（新好友防呆）
       await copyToClipboard(message);
 
-      // 3. 若二期已設定 Ragic Webhook，背景靜默送出
       syncToRagicIfEnabled({
         name: name,
         phone: cleanPhone,
@@ -754,7 +768,6 @@
         agreedAt: timestamp
       });
 
-      // 4. 跳轉開啟 LINE 官方帳號並自動帶入文字
       window.location.href = lastLineUrl;
     });
 
