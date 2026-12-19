@@ -854,8 +854,7 @@
       LINE_ID: "@qzs8714g",
       LINE_PAGE_URL: "https://page.line.me/qzs8714g",
       TERMS_VERSION: "v2026.12",
-      // 第二階段升級串接 Ragic 時填入 Webhook 網址即可
-      RAGIC_WEBHOOK_URL: ""
+      RAGIC_WEBHOOK_URL: "https://jrs-repair-board.vercel.app/api/checkin"
     };
 
     const I18N = {
@@ -993,23 +992,27 @@
       }
     }
 
-    function syncToRagicIfEnabled(payload) {
+    async function syncToRagicIfEnabled(payload) {
       if (!CONFIG.RAGIC_WEBHOOK_URL) return;
+      const data = JSON.stringify(payload);
       try {
-        const data = JSON.stringify(payload);
-        if (navigator.sendBeacon) {
-          const blob = new Blob([data], { type: "text/plain;charset=UTF-8" });
-          navigator.sendBeacon(CONFIG.RAGIC_WEBHOOK_URL, blob);
-        } else {
+        await Promise.race([
           fetch(CONFIG.RAGIC_WEBHOOK_URL, {
             method: "POST",
-            mode: "no-cors",
             keepalive: true,
             headers: { "Content-Type": "text/plain;charset=UTF-8" },
             body: data
-          }).catch(() => {});
-        }
-      } catch (e) {}
+          }),
+          new Promise((resolve) => setTimeout(resolve, 800))
+        ]);
+      } catch (e) {
+        try {
+          if (navigator.sendBeacon) {
+            const blob = new Blob([data], { type: "text/plain;charset=UTF-8" });
+            navigator.sendBeacon(CONFIG.RAGIC_WEBHOOK_URL, blob);
+          }
+        } catch (err) {}
+      }
     }
 
     form.addEventListener("submit", async function (e) {
@@ -1075,7 +1078,7 @@
 
       await copyToClipboard(message);
 
-      syncToRagicIfEnabled({
+      await syncToRagicIfEnabled({
         name: name,
         phone: formattedPhone,
         lang: currentLang,
