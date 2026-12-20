@@ -444,16 +444,6 @@
       color: #15803d;
     }
 
-    .preview-text {
-      background: #ffffff;
-      border: 1px dashed #86efac;
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 13px;
-      white-space: pre-wrap;
-      color: #1f2937;
-      margin-bottom: 12px;
-    }
 
     .findmy-card {
       border: 2px solid var(--apple-blue);
@@ -935,7 +925,6 @@
           <span class="zh-only">請在 LINE 聊天室<strong>按下「傳送」</strong>即完成報到（若為首次加入好友未自動帶入，直接貼上傳送即可）。傳送完成後，請繼續看下方的「尋找」操作：</span>
           <span class="en-only">Please <strong>press Send</strong> in LINE to complete check-in (if adding as a new friend, paste and send). After sending, please check the "Find My" step below:</span>
         </p>
-        <div id="previewText" class="preview-text"></div>
         <button type="button" class="btn-line" id="reopenLineBtn">
           <span class="zh-only">重新開啟 LINE（JRS 金日鑫）</span>
           <span class="en-only">Reopen LINE (JRS Mac Repair)</span>
@@ -1094,7 +1083,6 @@
     const nameInput = document.getElementById("customerName");
     const phoneInput = document.getElementById("customerPhone");
     const errorMsg = document.getElementById("errorMsg");
-    const previewText = document.getElementById("previewText");
     const reopenLineBtn = document.getElementById("reopenLineBtn");
     const copyAgainBtn = document.getElementById("copyAgainBtn");
     const openFindMyBtn = document.getElementById("openFindMyBtn");
@@ -1284,8 +1272,6 @@
       lastLineUrl = isMobile
         ? "https://line.me/R/oaMessage/" + CONFIG.LINE_ID + "/?" + encodeURIComponent(message)
         : CONFIG.LINE_PAGE_URL;
-
-      previewText.textContent = message;
 
       // 先切換為「送出成功＋關閉尋找」專屬畫面並捲至頂部
       mainTermsView.style.display = "none";
