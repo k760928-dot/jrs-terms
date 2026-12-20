@@ -47,6 +47,18 @@
     body[data-lang="zh"] .en-only { display: none !important; }
     body[data-lang="en"] .zh-only { display: none !important; }
 
+    /* 偵測到 LINE 內建瀏覽器時顯示的頂部提示條 */
+    .webview-banner {
+      display: none;
+      background: #fff3cd;
+      color: #664d03;
+      border-bottom: 1px solid #ffecb5;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      text-align: center;
+      line-height: 1.45;
+    }
+
     .header {
       background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
       color: #ffffff;
@@ -375,27 +387,6 @@
       border-radius: 8px;
     }
 
-    .btn-primary {
-      width: 100%;
-      background-color: var(--navy);
-      color: #ffffff;
-      border: none;
-      border-radius: 12px;
-      padding: 14px 16px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      box-shadow: 0 4px 12px rgba(15, 41, 66, 0.22);
-    }
-
-    .btn-primary:hover {
-      background-color: var(--navy-light);
-    }
-
     .btn-line {
       width: 100%;
       background-color: var(--accent);
@@ -430,27 +421,38 @@
       margin-top: 10px;
     }
 
-    /* 最後 2 步驟容器（預設隱藏，按下一步後顯示） */
-    .next-steps-wrap {
+    /* 送出後專屬畫面（預設隱藏） */
+    #doneView {
       display: none;
     }
 
-    .step-badge {
-      display: inline-block;
-      color: #ffffff;
-      font-size: 12px;
+    .done-banner {
+      border: 2px solid var(--accent);
+      background: #f0fdf4;
+    }
+
+    .done-title {
+      font-size: 18px;
       font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
+      color: #166534;
+      margin: 0 0 6px;
     }
 
-    .step-badge-blue {
-      background: var(--apple-blue);
+    .done-desc {
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      color: #15803d;
     }
 
-    .step-badge-green {
-      background: var(--accent);
+    .preview-text {
+      background: #ffffff;
+      border: 1px dashed #86efac;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      white-space: pre-wrap;
+      color: #1f2937;
+      margin-bottom: 12px;
     }
 
     .findmy-card {
@@ -458,9 +460,15 @@
       background: #f5faff;
     }
 
-    .line-step-card {
-      border: 2px solid var(--accent);
-      background: #f0fdf4;
+    .step-badge {
+      display: inline-block;
+      background: var(--apple-blue);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
     }
 
     .step-title {
@@ -541,28 +549,18 @@
       text-decoration: underline;
     }
 
-    .skip-hint {
+    .back-link-wrap {
       text-align: center;
-      font-size: 12.5px;
+      margin: 6px 0 14px;
+    }
+
+    .back-link-btn {
+      background: none;
+      border: none;
       color: var(--muted);
-      margin: 8px 0 0;
-    }
-
-    .line-step-desc {
-      margin: 0 0 10px;
-      font-size: 13.5px;
-      color: #166534;
-    }
-
-    .preview-text {
-      background: #ffffff;
-      border: 1px dashed #86efac;
-      border-radius: 8px;
-      padding: 10px 12px;
       font-size: 13px;
-      white-space: pre-wrap;
-      color: #1f2937;
-      margin-bottom: 12px;
+      text-decoration: underline;
+      cursor: pointer;
     }
 
     .footer {
@@ -574,6 +572,12 @@
   </style>
 </head>
 <body data-lang="zh">
+
+  <!-- LINE 內建瀏覽器提示條 -->
+  <div id="webviewBanner" class="webview-banner">
+    <span class="zh-only">💡 您目前使用 LINE 內建視窗瀏覽；如欲順利開啟「尋找」App，建議點右上／右下角選單「以預設瀏覽器開啟」。</span>
+    <span class="en-only">💡 You're viewing inside LINE. For best experience opening the "Find My" app, tap the menu to "Open in default browser".</span>
+  </div>
 
   <header class="header">
     <div class="lang-bar">
@@ -592,8 +596,8 @@
       <span class="en-only">JRS Mac Repair｜Service Terms</span>
     </h1>
     <p>
-      <span class="zh-only">請詳閱重點並同意放棄審閱期，填寫資料後依序完成報到</span>
-      <span class="en-only">Please review the terms below and complete your check-in</span>
+      <span class="zh-only">請詳閱重點並同意放棄審閱期，填寫資料後前往 LINE 完成報到</span>
+      <span class="en-only">Please review the terms below, fill in your info, and check in via LINE</span>
     </p>
     <div class="version-badge">
       <span class="zh-only">條款版本：v2026.12 ｜ 最後更新：2026/12/20</span>
@@ -603,330 +607,350 @@
 
   <main class="container">
 
-    <!-- 4 大重點摘要（常駐展開） -->
-    <section class="card summary-box">
-      <h2 class="summary-title">
-        <span class="zh-only">⚠️ 送修前必看 4 大重點摘要</span>
-        <span class="en-only">⚠️ 4 Key Things to Know Before Repair</span>
-      </h2>
-      <ul class="summary-list zh-only">
-        <li><strong>檢測費規範：</strong>維修未成功不收維修費；惟檢測作業酌收檢測費 <strong>NT$ 1,000～1,500 元</strong>，檢測後拒修者亦同。</li>
-        <li><strong>資料請自行備份：</strong>檢測與維修過程無法保留或代為備份資料，資料損毀或清除須由客戶自行承擔。</li>
-        <li><strong>零件與保固：</strong>更換之故障舊零件轉歸本公司所有恕不返還；修復後同一問題保固 <strong>90 天</strong>（保固貼紙損毀視同過保）。</li>
-        <li><strong>逾期保管與處分：</strong>通知報價或取件逾 <strong>14 天</strong>未回覆／未取回，每日酌收保管費 <strong>NT$ 500 元</strong>；逾 <strong>30 天</strong>本公司得逕行處分抵償。</li>
-      </ul>
-      <ul class="summary-list en-only">
-        <li><strong>Diagnostic Fee:</strong> No repair fee if the repair is unsuccessful; however, a diagnostic fee of <strong>NT$ 1,000–1,500</strong> applies, including when the repair quote is declined.</li>
-        <li><strong>Back Up Your Data:</strong> We cannot back up or guarantee data retention during diagnostics or repair. Customers are solely responsible for any data loss.</li>
-        <li><strong>Parts & 90-Day Warranty:</strong> Replaced defective parts become our property and are not returned. Repaired issues/replaced parts carry a <strong>90-day warranty</strong> (void if warranty seals are damaged).</li>
-        <li><strong>Storage Fee & Disposal:</strong> Unclaimed devices or unanswered quotes after <strong>14 days</strong> incur a <strong>NT$ 500/day</strong> storage fee; after <strong>30 days</strong>, the device may be disposed of to offset fees.</li>
-      </ul>
-    </section>
+    <!-- 畫面一：條款與報到表單 -->
+    <div id="mainTermsView">
 
-    <!-- 完整條款（手機折疊式，點擊展開） -->
-    <section class="card">
-      <div class="part-header-row">
-        <h2 class="part-heading">
-          <span class="zh-only">完整維修服務條款（點擊展開）</span>
-          <span class="en-only">Full Service Terms (Tap to Expand)</span>
+      <!-- 4 大重點摘要（常駐展開） -->
+      <section class="card summary-box">
+        <h2 class="summary-title">
+          <span class="zh-only">⚠️ 送修前必看 4 大重點摘要</span>
+          <span class="en-only">⚠️ 4 Key Things to Know Before Repair</span>
         </h2>
-        <button type="button" class="toggle-all-btn" id="toggleAllBtn">全部展開</button>
-      </div>
+        <ul class="summary-list zh-only">
+          <li><strong>檢測費規範：</strong>維修未成功不收維修費；惟檢測作業酌收檢測費 <strong>NT$ 1,000～1,500 元</strong>，檢測後拒修者亦同。</li>
+          <li><strong>資料請自行備份：</strong>檢測與維修過程無法保留或代為備份資料，資料損毀或清除須由客戶自行承擔。</li>
+          <li><strong>零件與保固：</strong>更換之故障舊零件轉歸本公司所有恕不返還；修復後同一問題保固 <strong>90 天</strong>（保固貼紙損毀視同過保）。</li>
+          <li><strong>逾期保管與處分：</strong>通知報價或取件逾 <strong>14 天</strong>未回覆／未取回，每日酌收保管費 <strong>NT$ 500 元</strong>；逾 <strong>30 天</strong>本公司得逕行處分抵償。</li>
+        </ul>
+        <ul class="summary-list en-only">
+          <li><strong>Diagnostic Fee:</strong> No repair fee if the repair is unsuccessful; however, a diagnostic fee of <strong>NT$ 1,000–1,500</strong> applies, including when the repair quote is declined.</li>
+          <li><strong>Back Up Your Data:</strong> We cannot back up or guarantee data retention during diagnostics or repair. Customers are solely responsible for any data loss.</li>
+          <li><strong>Parts & 90-Day Warranty:</strong> Replaced defective parts become our property and are not returned. Repaired issues/replaced parts carry a <strong>90-day warranty</strong> (void if warranty seals are damaged).</li>
+          <li><strong>Storage Fee & Disposal:</strong> Unclaimed devices or unanswered quotes after <strong>14 days</strong> incur a <strong>NT$ 500/day</strong> storage fee; after <strong>30 days</strong>, the device may be disposed of to offset fees.</li>
+        </ul>
+      </section>
 
-      <!-- 中文 10 條 -->
-      <div class="zh-only">
-        <details class="clause-item">
-          <summary>一、總則與電子同意效力</summary>
-          <div class="clause-body">
-            <ol>
-              <li><strong>適用範圍：</strong>本條款適用於委託 <strong>JRS 金日鑫｜Apple IRP 獨立維修中心</strong>（以下簡稱「本公司」）進行檢測、硬體維修、零件更換、清潔保養或主機板晶片級修復之所有設備與客戶。</li>
-              <li><strong>電子同意效力：</strong>客戶於本頁面勾選同意並透過 LINE 官方帳號傳送報到／確認訊息、點擊「同意維修」按鈕，或簽署紙本維修單者，即代表已詳細閱讀、充分瞭解並同意放棄契約審閱期，與親筆簽署紙本契約具同等法律效力；LINE 對話紀錄與時間戳記將作為雙方合意之正式憑證。</li>
-              <li><strong>所有權擔保：</strong>客戶保證為送修設備之合法所有權人或已取得合法授權；倘因所有權爭議或涉入不法情事所衍生之法律責任，概由客戶自行承擔。</li>
-              <li><strong>條款適用版本：</strong>個別案件適用之條款以客戶送修或同意維修當時公告之版本為準；本線上詳版與門市維修單互為補充。</li>
-            </ol>
-          </div>
-        </details>
-
-        <details class="clause-item">
-          <summary>二、檢測、報價與費用規範</summary>
-          <div class="clause-body">
-            <ol>
-              <li><strong>先檢測後報價：</strong>本公司將先進行硬體檢測並告知故障狀況與報價，經客戶明確同意後始進行正式施工。</li>
-              <li><strong>檢測費與拒修規範：</strong><span class="highlight">維修未成功不收維修費；惟檢測作業酌收檢測費新台幣 1,000～1,500 元（依機型拆解難度與主機板排查深度定價），檢測後客戶拒修（不同意維修）者亦同。</span>若同意並完成本次維修，檢測費依報價內容辦理或折抵。</li>
-              <li><strong>報價有效期與逾期：</strong>自通知報價日起逾 14 天未回覆是否維修且未取回設備者，依第九條起算保管費；逾期回覆者，本公司保留因零件匯率與庫存波動重新報價之權利。</li>
-              <li><strong>次發性或隱藏故障：</strong>送修時若處於無法開機、無畫面或嚴重進水狀態，拆修前無法預先測試其餘周邊。修復主要故障後若檢出其他連帶損壞，本公司將暫停額外施工並再次說明報價，絕不擅自收費；若不追加維修，仍須結清已完成之維修費用。</li>
-              <li><strong>中途取消與專案訂料：</strong>同意施工後單方面取消，本公司得依已投入工時與耗材酌收必要處理費（最低不低於檢測費）。專案代訂之特殊規格／原廠／海外料件經同意下單並付訂後，除零件瑕疵或無法供貨外，恕不接受取消或退訂。</li>
-              <li><strong>稅務與發票：</strong>報價稅務依現場及 LINE 報價說明為準；如需開立統編或發票，請於同意維修時或結帳前主動告知。</li>
-            </ol>
-          </div>
-        </details>
-
-        <details class="clause-item">
-          <summary>三、純硬體服務、零件來源與舊件歸屬</summary>
-          <div class="clause-body">
-            <ol>
-              <li><strong>純硬體服務界線：</strong><span class="highlight">本公司僅提供硬體檢測與維修服務，不涉及任何軟體授權、作業系統以外之應用程式安裝、破解或操作教學。</span></li>
-              <li><strong>零件選項透明化：</strong>本公司具備 Apple IRP 獨立維修中心資格，並提供主機板晶片級維修與多元零件方案，實際採用之零件類別皆於報價時明確告知。</li>
-              <li><strong>更換故障零件歸屬（不返還）：</strong><span class="highlight">凡經本公司更換下來之所有故障舊零件，其所有權即轉為本公司所有，恕無法返還（依原廠繳回、環保回收或保密銷毀處理）。</span></li>
-              <li><strong>原廠保固與功能提示：</strong>選擇主機板晶片級維修、非原廠零件或進水機修復時，可能影響 Apple 官方保固、AppleCare+ 或官方 Trade In 資格；部分序號綁定功能（如 True Tone、Touch ID 等）更換非原廠配對件後可能受限或出現提示，本公司將於報價時盡可能事先告知。</li>
-            </ol>
-          </div>
-        </details>
-
-        <details class="clause-item">
-          <summary>四、資料安全、開機密碼與關閉「尋找」規範</summary>
-          <div class="clause-body">
-            <ol>
-              <li><strong>資料備份義務與免責：</strong><span class="highlight">送修前請務必自行完成所有重要資料備份。檢測及維修過程可能造成資料損毀或因重置而清除，本公司無法保留或代為備份，任何資料損失須由客戶自行承擔。</span></li>
-              <li><strong>現代 Mac 焊死式儲存架構：</strong>Apple Silicon（M 系列）及 T2 晶片機型之 SSD 焊接於主機板上並採硬體加密；若儲存區、CPU 或加密線路受損，或必須執行 DFU 回復，機內資料客觀上將無法保留或單獨拆出讀取。</li>
-              <li><strong>開機密碼授權與資安免責：</strong>客戶提供之姓名、電話與開機密碼，僅供本次維修聯絡、功能驗證及 Apple 原廠診斷校準使用，本公司依《個人資料保護法》妥善保管，嚴禁人員瀏覽、複製或外流個人檔案。建議送修前先行登出敏感帳號或建立「維修專用測試帳號」；若拒絕提供密碼且未設測試帳號，本公司僅能進行有限度檢測，不對進系統後方能察覺之異常負責。<span class="highlight">取件後客戶有義務立即自行變更開機密碼，未變更所致之後續資安爭議本公司概不負責。</span></li>
-              <li><strong>關閉「尋找（Find My）」與 Apple 帳號免責：</strong>依 Apple IRP 原廠零件配對、系統校準或回復作業規範，送修設備須暫時關閉或移除「尋找我的 Mac」。<span class="highlight">本公司絕不索取或留存 Apple 帳號（Apple ID）密碼</span>，該操作應由客戶本人自行完成；若因遺忘帳號密碼或啟用鎖定（Activation Lock）致無法校準或完修，責任由客戶承擔。<span class="highlight">完修取件後請務必自行重新開啟「尋找」功能，取件後因未重新開啟所致設備遺失、遭竊或無法定位之損失，本公司概不負責。</span></li>
-            </ol>
-          </div>
-        </details>
-
-        <details class="clause-item">
-          <summary>五、高風險機型、無法恢復原狀與不可抗力</summary>
-          <div class="clause-body">
-            <ol>
-              <li><strong>無法恢復原狀免責：</strong><span class="highlight">送修前故障原因不明之機器，檢測後如故障嚴重無法維修或客戶拒修，不一定能恢復原狀；就非可歸責於本公司之情形，本公司不負賠償責任。</span></li>
-              <li><strong>進水／受潮機型：</strong>液體腐蝕具延續性，進水機送修前即使暫時可開機，於拆機斷電或清潔除鏽過程中可能因脆弱焊點鬆動而轉為無法開機，客戶不得要求恢復至送修前之不穩定狀態。</li>
-              <li><strong>主機板短路與電池膨脹：</strong>重度短路或進水之主機板長期壽命可能與全新件有異；膨脹電池可能已頂壓機殼或拉扯排線，更換新電池後既有變形未必能 100% 復原。</li>
-              <li><strong>封膠螢幕、老化結構與他廠拆修：</strong>封膠玻璃、受熱脆化卡榫轉軸、既有摔傷裂痕設備於拆裝時存在既有暗裂顯現之自然風險；曾經他廠拆修遺留之缺件、滑牙或飛線問題，本公司拍照紀錄但不負連帶責任。</li>
-              <li><strong>非原廠配件與貼膜：</strong>送修前請自行取下保護殼、鍵盤膜、轉接頭、SD 卡等外接配件；維修拆裝可能導致螢幕保護貼或機身包膜受損，恕不補償。</li>
-              <li><strong>不可抗力免責：</strong><span class="highlight">因天災、火災、竊盜、停電等不可抗力因素致機器毀損滅失者，本公司不負賠償責任。</span></li>
-            </ol>
-          </div>
-        </details>
-
-        <details class="clause-item">
-          <summary>六、維修工期與停機免責</summary>
-          <div class="clause-body">
-            <ol>
-              <li>告知之維修時間均為經驗預估工作天，不含例假日、國定假日及商場館休日。</li>
-              <li>遇原廠／特殊晶片缺料、海關清關延誤或長時間燒機測試致工期延長，將主動透過 LINE 更新進度。</li>
-              <li>維修期間不提供代用機，亦不對設備停用所衍生之工作延誤或間接營業損失負擔賠償責任。</li>
-            </ol>
-          </div>
-        </details>
-
-        <details class="clause-item">
-          <summary>七、保固 90 天、責任上限與除外條款</summary>
-          <div class="clause-body">
-            <ol>
-              <li><strong>保固期間：</strong><span class="highlight">修復後同一問題或本次更換之該特定零件提供保固 90 天，自取件日起算（通知取件後逾 7 天未領，改自通知取件日起算）。</span></li>
-              <li><strong>責任上限：</strong><span class="highlight">保固內同一問題無法二次修復者，退回該項維修費，不負其他相關責任。</span></li>
-              <li><strong>除外條款：</strong>保固貼紙損毀或私自／委外拆修視同過保；非原維修部位新故障、人為摔壓撞擊、再次進水受潮、不當供電（劣質充電器）、進水機其餘區域後續氧化、軟體問題及電池自然衰退，皆不在保固範圍內。</li>
-            </ol>
-          </div>
-        </details>
-
-        <details class="clause-item">
-          <summary>八、取件憑證、現場驗機與寄送規範</summary>
-          <div class="clause-body">
-            <ol>
-              <li><strong>取件憑證：</strong>取件以「取件聯」或本中心 LINE 報到紀錄為主，無取件聯須出示有效證件；若遺失取件聯遭冒領，由客戶自行負責。</li>
-              <li><strong>驗機與結清：</strong>請於現場驗機確認序號、外觀與基本功能後結清款項；攜離門市後就顯而易見之外觀刮傷或面板破裂爭議，恕難認定歸責。</li>
-              <li><strong>寄送規範：</strong>寄送送修請妥善包裝（收件開箱全程錄影）；完修寄回包裹請於收件時<strong>一鏡到底全程錄影開箱</strong>，若有運送損壞請於簽收後 24 小時內提供影片聯繫協助申訴。</li>
-            </ol>
-          </div>
-        </details>
-
-        <details class="clause-item">
-          <summary>九、逾期未回覆／未取件保管費與處分</summary>
-          <div class="clause-body">
-            <ol>
-              <li><span class="highlight">自通知取件或報價後逾 14 天未回覆、未取回者，酌收保管費每日新台幣 500 元（伍佰元）。</span></li>
-              <li><span class="highlight">逾 30 天仍未取回者，本公司得逕行處分，所得抵償修理及保管費，客戶不得異議或請求賠償。</span></li>
-            </ol>
-          </div>
-        </details>
-
-        <details class="clause-item">
-          <summary>十、準據法與同意維修後注意事項</summary>
-          <div class="clause-body">
-            <ol>
-              <li>本條款以中華民國法律為準據法，如涉訟合意以<strong>臺灣臺北地方法院</strong>為第一審管轄法院。</li>
-              <li><strong>同意後提醒：</strong>請保持 LINE 通知開啟以利確認報價或取件；取件當天請預留 5–10 分鐘現場驗機；完修取回後建議立即變更開機密碼、重新開啟「尋找」並備份資料，且使用原廠或通過 BSMI／PD 認證之合格充電器。</li>
-            </ol>
-          </div>
-        </details>
-      </div>
-
-      <!-- 英文 10 條 -->
-      <div class="en-only">
-        <details class="clause-item">
-          <summary>1. General Terms & Electronic Consent</summary>
-          <div class="clause-body">
-            <ol>
-              <li><strong>Scope:</strong> These terms apply to all devices and customers engaging <strong>JRS Mac Repair (Apple Independent Repair Provider)</strong> ("the Company") for diagnostics, hardware repair, part replacement, maintenance, or logic board component-level repair.</li>
-              <li><strong>Electronic Consent:</strong> Checking the agreement box on this page and sending a check-in/confirmation message via our official LINE account, clicking "Agree," or signing a paper repair ticket confirms that you have read, understood, waived the contract review period, and agreed to these terms with full legal effect equal to a handwritten signature. LINE chat records and timestamps serve as official proof of agreement.</li>
-              <li><strong>Ownership Warranty:</strong> You confirm that you are the lawful owner of the device or have legal authorization to submit it for repair. You bear sole legal responsibility for any ownership disputes.</li>
-              <li><strong>Applicable Version:</strong> Each repair is governed by the version in effect at the time of check-in or approval. This online version and the in-store repair ticket supplement each other.</li>
-            </ol>
-          </div>
-        </details>
-
-        <details class="clause-item">
-          <summary>2. Diagnostics, Quotes & Fees</summary>
-          <div class="clause-body">
-            <ol>
-              <li><strong>Diagnose First, Quote Before Repair:</strong> We will perform hardware diagnostics and provide a quote first. Repair work begins only after your explicit approval.</li>
-              <li><strong>Diagnostic Fee:</strong> <span class="highlight">No repair fee is charged if the repair is unsuccessful; however, a diagnostic fee of NT$ 1,000–1,500 applies (based on disassembly complexity and board-level troubleshooting), including when you decline the repair after diagnostics.</span> If you proceed with the repair, the diagnostic fee is handled or waived as stated in the quote.</li>
-              <li><strong>Quote Validity:</strong> Failure to respond or collect your device within 14 days of quote notification triggers storage fees under Section 9. Delayed approvals may require re-quoting due to part availability or exchange rate changes.</li>
-              <li><strong>Secondary or Hidden Faults:</strong> For devices arriving with no power, no display, or severe liquid damage, secondary components cannot be pre-tested prior to primary repair. If additional faults are found after restoring power/function, we will pause and quote separately—never charging without approval. If you decline additional work, completed repair charges still apply.</li>
-              <li><strong>Cancellation & Special Orders:</strong> Unilateral cancellation after repair work begins incurs a handling fee (at least the diagnostic fee). Deposits for special-order, OEM, or overseas parts are non-refundable once ordered unless the part is defective or unavailable.</li>
-              <li><strong>Taxes & Invoices:</strong> Tax inclusion follows the in-store/LINE quote. Please inform us before payment if a Taiwan VAT/Unified Business Number (統編) invoice is required.</li>
-            </ol>
-          </div>
-        </details>
-
-        <details class="clause-item">
-          <summary>3. Hardware-Only Service, Parts & Old Components</summary>
-          <div class="clause-body">
-            <ol>
-              <li><strong>Hardware-Only Scope:</strong> <span class="highlight">We provide hardware diagnostics and repair only. We do not provide software licensing, third-party app installation, cracking, or software tutorials.</span></li>
-              <li><strong>Part Options:</strong> As an Apple IRP, we offer Apple Genuine Parts, component-level logic board repair, and aftermarket/pulled part options. The exact part type will be disclosed in the quote before work begins.</li>
-              <li><strong>Replaced Parts Policy:</strong> <span class="highlight">All defective parts replaced during repair become the property of the Company and cannot be returned (handled via manufacturer return, eco-recycling, or secure disposal).</span></li>
-              <li><strong>Warranty & Feature Notices:</strong> Logic board repair, non-genuine parts, or liquid-damage repair may affect Apple's limited warranty, AppleCare+, or Apple Trade In eligibility. Serial-paired features (e.g., True Tone, Touch ID) may show system notices or limitations with non-genuine parts; we will inform you beforehand whenever applicable.</li>
-            </ol>
-          </div>
-        </details>
-
-        <details class="clause-item">
-          <summary>4. Data Safety, Passcode & "Find My" Policy</summary>
-          <div class="clause-body">
-            <ol>
-              <li><strong>Data Backup & Disclaimer:</strong> <span class="highlight">Please back up all important data before service. Diagnostics or repair may result in data loss or erasure due to hardware failure or system restore. We cannot retain or back up data, and we are not liable for any data loss.</span></li>
-              <li><strong>Soldered SSD Architecture:</strong> Apple Silicon (M-series) and T2 Mac models have SSDs soldered to the logic board with hardware encryption. If the storage, CPU, or encryption circuit is damaged, or if a DFU restore is required, data cannot be preserved or extracted separately.</li>
-              <li><strong>Login Passcode & Privacy:</strong> Customer contact info and login passcodes are used solely for communication, functional testing, and Apple calibration under Taiwan's Personal Data Protection Act. Staff are strictly prohibited from browsing, copying, or disclosing personal files. You may log out of sensitive accounts or create a standard test account beforehand; if no passcode/test account is provided, we can only perform limited power-on checks and are not liable for OS-level issues. <span class="highlight">You are responsible for changing your login passcode immediately upon pickup; we are not liable for any security issues if unchanged.</span></li>
-              <li><strong>Turning Off "Find My" & Apple Account Disclaimer:</strong> Per Apple IRP part pairing, calibration, or restore procedures, "Find My Mac" must be temporarily disabled or removed. <span class="highlight">We will NEVER ask for or store your Apple Account (Apple ID) password</span>—this must be done by you directly. If calibration or repair cannot be completed due to forgotten credentials or Activation Lock, the customer bears responsibility (diagnostic fees still apply). <span class="highlight">Please re-enable "Find My" immediately after pickup; we are not liable for any loss, theft, or inability to locate the device if left disabled.</span></li>
-            </ol>
-          </div>
-        </details>
-
-        <details class="clause-item">
-          <summary>5. High-Risk Devices, As-Is Condition & Force Majeure</summary>
-          <div class="clause-body">
-            <ol>
-              <li><strong>No Guarantee of Prior State:</strong> <span class="highlight">For devices with unknown faults (no power, boot loops, severe shorts, or liquid damage), if the device is unrepairable or repair is declined, it may not return to its pre-service condition. We are not liable for issues not attributable to our negligence.</span></li>
-              <li><strong>Liquid / Moisture Damage:</strong> Corrosion is progressive. Even if a liquid-damaged device powers on initially, disassembly or cleaning may loosen corroded joints and cause it to stop powering on. We cannot guarantee restoration to its unstable pre-service state.</li>
-              <li><strong>Board Shorts & Swollen Batteries:</strong> Severely shorted or liquid-damaged logic boards may have reduced long-term lifespan. Swollen batteries may have already deformed the enclosure, trackpad, or flex cables; replacing the battery may not 100% restore flatness.</li>
-              <li><strong>Adhesive Displays, Aging Parts & Prior Repairs:</strong> Adhesive-sealed glass (e.g., iMac), brittle hinges/clips, or pre-existing dents/cracks carry inherent risks during disassembly. Pre-existing missing screws, stripped threads, or jumper wires from prior third-party repairs will be documented and are not our responsibility.</li>
-              <li><strong>Accessories & Screen Protectors:</strong> Please remove cases, keyboard covers, adapters, and SD cards before drop-off. Screen protectors or skins may be damaged or removed during repair without compensation.</li>
-              <li><strong>Force Majeure:</strong> <span class="highlight">We are not liable for device loss or damage caused by natural disasters, fire, theft, power outages, or other force majeure events.</span></li>
-            </ol>
-          </div>
-        </details>
-
-        <details class="clause-item">
-          <summary>6. Turnaround Time & Downtime Disclaimer</summary>
-          <div class="clause-body">
-            <ol>
-              <li>Estimated turnaround times are in business days and exclude weekends, public holidays, and Guanghua Plaza closure days.</li>
-              <li>If delays occur due to backordered chips/parts, customs clearance, or extended burn-in testing, we will update you via LINE.</li>
-              <li>Loaner devices are not provided, and we are not liable for work delays or indirect business losses caused by device downtime.</li>
-            </ol>
-          </div>
-        </details>
-
-        <details class="clause-item">
-          <summary>7. 90-Day Warranty, Liability Cap & Exclusions</summary>
-          <div class="clause-body">
-            <ol>
-              <li><strong>Warranty Period:</strong> <span class="highlight">A 90-day warranty covers the same repaired issue or the specific replaced part, starting from the pickup date (or from the ready-for-pickup notice date if uncollected for over 7 days).</span></li>
-              <li><strong>Liability Cap:</strong> <span class="highlight">If the same issue recurs within the warranty period and cannot be repaired again, we will refund that specific repair fee as our maximum liability.</span></li>
-              <li><strong>Exclusions:</strong> Void if warranty seals are damaged or the device is opened by third parties. Excludes unrelated new faults, physical impact/pressure damage, new liquid exposure, faulty third-party chargers, progressive corrosion on other board areas of liquid-damaged units, software issues, and normal battery wear.</li>
-            </ol>
-          </div>
-        </details>
-
-        <details class="clause-item">
-          <summary>8. Pickup Proof, Inspection & Shipping</summary>
-          <div class="clause-body">
-            <ol>
-              <li><strong>Pickup Verification:</strong> Present your claim ticket or official LINE check-in record (valid photo ID required if ticket is lost). We are not liable for unauthorized pickup due to a lost ticket.</li>
-              <li><strong>In-Store Inspection & Payment:</strong> Please inspect the serial number, cosmetic condition, and basic functions before paying and leaving. Cosmetic or cracked-screen claims raised after leaving the store cannot be verified.</li>
-              <li><strong>Shipping Policy:</strong> Pack mail-in devices securely (we record unboxing on video). For return shipments, please <strong>record a continuous, uncut unboxing video</strong> upon delivery and report any shipping damage via LINE within 24 hours.</li>
-            </ol>
-          </div>
-        </details>
-
-        <details class="clause-item">
-          <summary>9. Storage Fees & Unclaimed Devices</summary>
-          <div class="clause-body">
-            <ol>
-              <li><span class="highlight">Devices left unanswered or uncollected for more than 14 days after quote or pickup notification incur a storage fee of NT$ 500 per day.</span></li>
-              <li><span class="highlight">Devices uncollected for over 30 days are deemed abandoned; the Company may dispose of or sell the device to offset repair, diagnostic, and storage fees without further notice or compensation.</span></li>
-            </ol>
-          </div>
-        </details>
-
-        <details class="clause-item">
-          <summary>10. Governing Law & Post-Repair Reminders</summary>
-          <div class="clause-body">
-            <ol>
-              <li>These terms are governed by the laws of Taiwan (R.O.C.), with the <strong>Taiwan Taipei District Court</strong> as the court of first instance.</li>
-              <li><strong>Reminders:</strong> Keep LINE notifications enabled for quote/pickup updates; allow 5–10 minutes for in-store testing at pickup; change your login passcode, re-enable "Find My," back up your data, and use genuine or BSMI/PD-certified chargers after repair.</li>
-            </ol>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <!-- 個人資料表單 -->
-    <section class="card form-card" id="checkin-form">
-      <h2 class="form-title">
-        <span class="zh-only">✍️ 同意條款並填寫送修報到資料</span>
-        <span class="en-only">✍️ Agree & Enter Check-in Info</span>
-      </h2>
-      <p class="form-subtitle">
-        <span class="zh-only">填寫完成後點擊「下一步」，依序關閉「尋找」並前往 LINE 傳送報到即完成（故障狀況由現場人員與您核對建檔）。</span>
-        <span class="en-only">Fill in your info and tap "Next" to disable "Find My" (if needed) and send your check-in via LINE.</span>
-      </p>
-
-      <form id="repairForm" novalidate>
-        <label class="checkbox-wrap" for="agreeCheck">
-          <input type="checkbox" id="agreeCheck" required />
-          <span class="zh-only">我已詳細閱讀、同意放棄審閱期，並完全同意上述《維修服務條款與注意事項》（v2026.12）。</span>
-          <span class="en-only">I have read, understood, waived the review period, and agree to the full Repair Service Terms & Conditions (v2026.12).</span>
-        </label>
-
-        <div class="form-group">
-          <label for="customerName">
-            <span class="zh-only">姓名</span><span class="en-only">Full Name</span><span class="required-star">*</span>
-          </label>
-          <input type="text" id="customerName" name="name" placeholder="請輸入您的真實姓名" autocomplete="name" required />
+      <!-- 完整條款（手機折疊式，點擊展開） -->
+      <section class="card">
+        <div class="part-header-row">
+          <h2 class="part-heading">
+            <span class="zh-only">完整維修服務條款（點擊展開）</span>
+            <span class="en-only">Full Service Terms (Tap to Expand)</span>
+          </h2>
+          <button type="button" class="toggle-all-btn" id="toggleAllBtn">全部展開</button>
         </div>
 
-        <div class="form-group">
-          <label for="customerPhone">
-            <span class="zh-only">聯絡電話／手機</span><span class="en-only">Phone Number</span><span class="required-star">*</span>
-          </label>
-          <input type="tel" id="customerPhone" name="phone" placeholder="例如：0912-345678（國外電話請加國碼，如 +852...）" inputmode="tel" autocomplete="tel" required />
+        <!-- 中文 10 條 -->
+        <div class="zh-only">
+          <details class="clause-item">
+            <summary>一、總則與電子同意效力</summary>
+            <div class="clause-body">
+              <ol>
+                <li><strong>適用範圍：</strong>本條款適用於委託 <strong>JRS 金日鑫｜Apple IRP 獨立維修中心</strong>（以下簡稱「本公司」）進行檢測、硬體維修、零件更換、清潔保養或主機板晶片級修復之所有設備與客戶。</li>
+                <li><strong>電子同意效力：</strong>客戶於本頁面勾選同意並透過 LINE 官方帳號傳送報到／確認訊息、點擊「同意維修」按鈕，或簽署紙本維修單者，即代表已詳細閱讀、充分瞭解並同意放棄契約審閱期，與親筆簽署紙本契約具同等法律效力；LINE 對話紀錄與時間戳記將作為雙方合意之正式憑證。</li>
+                <li><strong>所有權擔保：</strong>客戶保證為送修設備之合法所有權人或已取得合法授權；倘因所有權爭議或涉入不法情事所衍生之法律責任，概由客戶自行承擔。</li>
+                <li><strong>條款適用版本：</strong>個別案件適用之條款以客戶送修或同意維修當時公告之版本為準；本線上詳版與門市維修單互為補充。</li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="clause-item">
+            <summary>二、檢測、報價與費用規範</summary>
+            <div class="clause-body">
+              <ol>
+                <li><strong>先檢測後報價：</strong>本公司將先進行硬體檢測並告知故障狀況與報價，經客戶明確同意後始進行正式施工。</li>
+                <li><strong>檢測費與拒修規範：</strong><span class="highlight">維修未成功不收維修費；惟檢測作業酌收檢測費新台幣 1,000～1,500 元（依機型拆解難度與主機板排查深度定價），檢測後客戶拒修（不同意維修）者亦同。</span>若同意並完成本次維修，檢測費依報價內容辦理或折抵。</li>
+                <li><strong>報價有效期與逾期：</strong>自通知報價日起逾 14 天未回覆是否維修且未取回設備者，依第九條起算保管費；逾期回覆者，本公司保留因零件匯率與庫存波動重新報價之權利。</li>
+                <li><strong>次發性或隱藏故障：</strong>送修時若處於無法開機、無畫面或嚴重進水狀態，拆修前無法預先測試其餘周邊。修復主要故障後若檢出其他連帶損壞，本公司將暫停額外施工並再次說明報價，絕不擅自收費；若不追加維修，仍須結清已完成之維修費用。</li>
+                <li><strong>中途取消與專案訂料：</strong>同意施工後單方面取消，本公司得依已投入工時與耗材酌收必要處理費（最低不低於檢測費）。專案代訂之特殊規格／原廠／海外料件經同意下單並付訂後，除零件瑕疵或無法供貨外，恕不接受取消或退訂。</li>
+                <li><strong>稅務與發票：</strong>報價稅務依現場及 LINE 報價說明為準；如需開立統編或發票，請於同意維修時或結帳前主動告知。</li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="clause-item">
+            <summary>三、純硬體服務、零件來源與舊件歸屬</summary>
+            <div class="clause-body">
+              <ol>
+                <li><strong>純硬體服務界線：</strong><span class="highlight">本公司僅提供硬體檢測與維修服務，不涉及任何軟體授權、作業系統以外之應用程式安裝、破解或操作教學。</span></li>
+                <li><strong>零件選項透明化：</strong>本公司具備 Apple IRP 獨立維修中心資格，並提供主機板晶片級維修與多元零件方案，實際採用之零件類別皆於報價時明確告知。</li>
+                <li><strong>更換故障零件歸屬（不返還）：</strong><span class="highlight">凡經本公司更換下來之所有故障舊零件，其所有權即轉為本公司所有，恕無法返還（依原廠繳回、環保回收或保密銷毀處理）。</span></li>
+                <li><strong>原廠保固與功能提示：</strong>選擇主機板晶片級維修、非原廠零件或進水機修復時，可能影響 Apple 官方保固、AppleCare+ 或官方 Trade In 資格；部分序號綁定功能（如 True Tone、Touch ID 等）更換非原廠配對件後可能受限或出現提示，本公司將於報價時盡可能事先告知。</li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="clause-item">
+            <summary>四、資料安全、開機密碼與關閉「尋找」規範</summary>
+            <div class="clause-body">
+              <ol>
+                <li><strong>資料備份義務與免責：</strong><span class="highlight">送修前請務必自行完成所有重要資料備份。檢測及維修過程可能造成資料損毀或因重置而清除，本公司無法保留或代為備份，任何資料損失須由客戶自行承擔。</span></li>
+                <li><strong>現代 Mac 焊死式儲存架構：</strong>Apple Silicon（M 系列）及 T2 晶片機型之 SSD 焊接於主機板上並採硬體加密；若儲存區、CPU 或加密線路受損，或必須執行 DFU 回復，機內資料客觀上將無法保留或單獨拆出讀取。</li>
+                <li><strong>開機密碼授權與資安免責：</strong>客戶提供之姓名、電話與開機密碼，僅供本次維修聯絡、功能驗證及 Apple 原廠診斷校準使用，本公司依《個人資料保護法》妥善保管，嚴禁人員瀏覽、複製或外流個人檔案。建議送修前先行登出敏感帳號或建立「維修專用測試帳號」；若拒絕提供密碼且未設測試帳號，本公司僅能進行有限度檢測，不對進系統後方能察覺之異常負責。<span class="highlight">取件後客戶有義務立即自行變更開機密碼，未變更所致之後續資安爭議本公司概不負責。</span></li>
+                <li><strong>關閉「尋找（Find My）」與 Apple 帳號免責：</strong>依 Apple IRP 原廠零件配對、系統校準或回復作業規範，送修設備須暫時關閉或移除「尋找我的 Mac」。<span class="highlight">本公司絕不索取或留存 Apple 帳號（Apple ID）密碼</span>，該操作應由客戶本人自行完成；若因遺忘帳號密碼或啟用鎖定（Activation Lock）致無法校準或完修，責任由客戶承擔。<span class="highlight">完修取件後請務必自行重新開啟「尋找」功能，取件後因未重新開啟所致設備遺失、遭竊或無法定位之損失，本公司概不負責。</span></li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="clause-item">
+            <summary>五、高風險機型、無法恢復原狀與不可抗力</summary>
+            <div class="clause-body">
+              <ol>
+                <li><strong>無法恢復原狀免責：</strong><span class="highlight">送修前故障原因不明之機器，檢測後如故障嚴重無法維修或客戶拒修，不一定能恢復原狀；就非可歸責於本公司之情形，本公司不負賠償責任。</span></li>
+                <li><strong>進水／受潮機型：</strong>液體腐蝕具延續性，進水機送修前即使暫時可開機，於拆機斷電或清潔除鏽過程中可能因脆弱焊點鬆動而轉為無法開機，客戶不得要求恢復至送修前之不穩定狀態。</li>
+                <li><strong>主機板短路與電池膨脹：</strong>重度短路或進水之主機板長期壽命可能與全新件有異；膨脹電池可能已頂壓機殼或拉扯排線，更換新電池後既有變形未必能 100% 復原。</li>
+                <li><strong>封膠螢幕、老化結構與他廠拆修：</strong>封膠玻璃、受熱脆化卡榫轉軸、既有摔傷裂痕設備於拆裝時存在既有暗裂顯現之自然風險；曾經他廠拆修遺留之缺件、滑牙或飛線問題，本公司拍照紀錄但不負連帶責任。</li>
+                <li><strong>非原廠配件與貼膜：</strong>送修前請自行取下保護殼、鍵盤膜、轉接頭、SD 卡等外接配件；維修拆裝可能導致螢幕保護貼或機身包膜受損，恕不補償。</li>
+                <li><strong>不可抗力免責：</strong><span class="highlight">因天災、火災、竊盜、停電等不可抗力因素致機器毀損滅失者，本公司不負賠償責任。</span></li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="clause-item">
+            <summary>六、維修工期與停機免責</summary>
+            <div class="clause-body">
+              <ol>
+                <li>告知之維修時間均為經驗預估工作天，不含例假日、國定假日及商場館休日。</li>
+                <li>遇原廠／特殊晶片缺料、海關清關延誤或長時間燒機測試致工期延長，將主動透過 LINE 更新進度。</li>
+                <li>維修期間不提供代用機，亦不對設備停用所衍生之工作延誤或間接營業損失負擔賠償責任。</li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="clause-item">
+            <summary>七、保固 90 天、責任上限與除外條款</summary>
+            <div class="clause-body">
+              <ol>
+                <li><strong>保固期間：</strong><span class="highlight">修復後同一問題或本次更換之該特定零件提供保固 90 天，自取件日起算（通知取件後逾 7 天未領，改自通知取件日起算）。</span></li>
+                <li><strong>責任上限：</strong><span class="highlight">保固內同一問題無法二次修復者，退回該項維修費，不負其他相關責任。</span></li>
+                <li><strong>除外條款：</strong>保固貼紙損毀或私自／委外拆修視同過保；非原維修部位新故障、人為摔壓撞擊、再次進水受潮、不當供電（劣質充電器）、進水機其餘區域後續氧化、軟體問題及電池自然衰退，皆不在保固範圍內。</li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="clause-item">
+            <summary>八、取件憑證、現場驗機與寄送規範</summary>
+            <div class="clause-body">
+              <ol>
+                <li><strong>取件憑證：</strong>取件以「取件聯」或本中心 LINE 報到紀錄為主，無取件聯須出示有效證件；若遺失取件聯遭冒領，由客戶自行負責。</li>
+                <li><strong>驗機與結清：</strong>請於現場驗機確認序號、外觀與基本功能後結清款項；攜離門市後就顯而易見之外觀刮傷或面板破裂爭議，恕難認定歸責。</li>
+                <li><strong>寄送規範：</strong>寄送送修請妥善包裝（收件開箱全程錄影）；完修寄回包裹請於收件時<strong>一鏡到底全程錄影開箱</strong>，若有運送損壞請於簽收後 24 小時內提供影片聯繫協助申訴。</li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="clause-item">
+            <summary>九、逾期未回覆／未取件保管費與處分</summary>
+            <div class="clause-body">
+              <ol>
+                <li><span class="highlight">自通知取件或報價後逾 14 天未回覆、未取回者，酌收保管費每日新台幣 500 元（伍佰元）。</span></li>
+                <li><span class="highlight">逾 30 天仍未取回者，本公司得逕行處分，所得抵償修理及保管費，客戶不得異議或請求賠償。</span></li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="clause-item">
+            <summary>十、準據法與同意維修後注意事項</summary>
+            <div class="clause-body">
+              <ol>
+                <li>本條款以中華民國法律為準據法，如涉訟合意以<strong>臺灣臺北地方法院</strong>為第一審管轄法院。</li>
+                <li><strong>同意後提醒：</strong>請保持 LINE 通知開啟以利確認報價或取件；取件當天請預留 5–10 分鐘現場驗機；完修取回後建議立即變更開機密碼、重新開啟「尋找」並備份資料，且使用原廠或通過 BSMI／PD 認證之合格充電器。</li>
+              </ol>
+            </div>
+          </details>
         </div>
 
-        <div id="errorMsg" class="error-msg"></div>
+        <!-- 英文 10 條 -->
+        <div class="en-only">
+          <details class="clause-item">
+            <summary>1. General Terms & Electronic Consent</summary>
+            <div class="clause-body">
+              <ol>
+                <li><strong>Scope:</strong> These terms apply to all devices and customers engaging <strong>JRS Mac Repair (Apple Independent Repair Provider)</strong> ("the Company") for diagnostics, hardware repair, part replacement, maintenance, or logic board component-level repair.</li>
+                <li><strong>Electronic Consent:</strong> Checking the agreement box on this page and sending a check-in/confirmation message via our official LINE account, clicking "Agree," or signing a paper repair ticket confirms that you have read, understood, waived the contract review period, and agreed to these terms with full legal effect equal to a handwritten signature. LINE chat records and timestamps serve as official proof of agreement.</li>
+                <li><strong>Ownership Warranty:</strong> You confirm that you are the lawful owner of the device or have legal authorization to submit it for repair. You bear sole legal responsibility for any ownership disputes.</li>
+                <li><strong>Applicable Version:</strong> Each repair is governed by the version in effect at the time of check-in or approval. This online version and the in-store repair ticket supplement each other.</li>
+              </ol>
+            </div>
+          </details>
 
-        <button type="submit" class="btn-primary" id="submitBtn">
-          <span class="zh-only">下一步：關閉「尋找」與前往 LINE 報到 ➜</span>
-          <span class="en-only">Next: Disable "Find My" & Check In via LINE ➜</span>
+          <details class="clause-item">
+            <summary>2. Diagnostics, Quotes & Fees</summary>
+            <div class="clause-body">
+              <ol>
+                <li><strong>Diagnose First, Quote Before Repair:</strong> We will perform hardware diagnostics and provide a quote first. Repair work begins only after your explicit approval.</li>
+                <li><strong>Diagnostic Fee:</strong> <span class="highlight">No repair fee is charged if the repair is unsuccessful; however, a diagnostic fee of NT$ 1,000–1,500 applies (based on disassembly complexity and board-level troubleshooting), including when you decline the repair after diagnostics.</span> If you proceed with the repair, the diagnostic fee is handled or waived as stated in the quote.</li>
+                <li><strong>Quote Validity:</strong> Failure to respond or collect your device within 14 days of quote notification triggers storage fees under Section 9. Delayed approvals may require re-quoting due to part availability or exchange rate changes.</li>
+                <li><strong>Secondary or Hidden Faults:</strong> For devices arriving with no power, no display, or severe liquid damage, secondary components cannot be pre-tested prior to primary repair. If additional faults are found after restoring power/function, we will pause and quote separately—never charging without approval. If you decline additional work, completed repair charges still apply.</li>
+                <li><strong>Cancellation & Special Orders:</strong> Unilateral cancellation after repair work begins incurs a handling fee (at least the diagnostic fee). Deposits for special-order, OEM, or overseas parts are non-refundable once ordered unless the part is defective or unavailable.</li>
+                <li><strong>Taxes & Invoices:</strong> Tax inclusion follows the in-store/LINE quote. Please inform us before payment if a Taiwan VAT/Unified Business Number (統編) invoice is required.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="clause-item">
+            <summary>3. Hardware-Only Service, Parts & Old Components</summary>
+            <div class="clause-body">
+              <ol>
+                <li><strong>Hardware-Only Scope:</strong> <span class="highlight">We provide hardware diagnostics and repair only. We do not provide software licensing, third-party app installation, cracking, or software tutorials.</span></li>
+                <li><strong>Part Options:</strong> As an Apple IRP, we offer Apple Genuine Parts, component-level logic board repair, and aftermarket/pulled part options. The exact part type will be disclosed in the quote before work begins.</li>
+                <li><strong>Replaced Parts Policy:</strong> <span class="highlight">All defective parts replaced during repair become the property of the Company and cannot be returned (handled via manufacturer return, eco-recycling, or secure disposal).</span></li>
+                <li><strong>Warranty & Feature Notices:</strong> Logic board repair, non-genuine parts, or liquid-damage repair may affect Apple's limited warranty, AppleCare+, or Apple Trade In eligibility. Serial-paired features (e.g., True Tone, Touch ID) may show system notices or limitations with non-genuine parts; we will inform you beforehand whenever applicable.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="clause-item">
+            <summary>4. Data Safety, Passcode & "Find My" Policy</summary>
+            <div class="clause-body">
+              <ol>
+                <li><strong>Data Backup & Disclaimer:</strong> <span class="highlight">Please back up all important data before service. Diagnostics or repair may result in data loss or erasure due to hardware failure or system restore. We cannot retain or back up data, and we are not liable for any data loss.</span></li>
+                <li><strong>Soldered SSD Architecture:</strong> Apple Silicon (M-series) and T2 Mac models have SSDs soldered to the logic board with hardware encryption. If the storage, CPU, or encryption circuit is damaged, or if a DFU restore is required, data cannot be preserved or extracted separately.</li>
+                <li><strong>Login Passcode & Privacy:</strong> Customer contact info and login passcodes are used solely for communication, functional testing, and Apple calibration under Taiwan's Personal Data Protection Act. Staff are strictly prohibited from browsing, copying, or disclosing personal files. You may log out of sensitive accounts or create a standard test account beforehand; if no passcode/test account is provided, we can only perform limited power-on checks and are not liable for OS-level issues. <span class="highlight">You are responsible for changing your login passcode immediately upon pickup; we are not liable for any security issues if unchanged.</span></li>
+                <li><strong>Turning Off "Find My" & Apple Account Disclaimer:</strong> Per Apple IRP part pairing, calibration, or restore procedures, "Find My Mac" must be temporarily disabled or removed. <span class="highlight">We will NEVER ask for or store your Apple Account (Apple ID) password</span>—this must be done by you directly. If calibration or repair cannot be completed due to forgotten credentials or Activation Lock, the customer bears responsibility (diagnostic fees still apply). <span class="highlight">Please re-enable "Find My" immediately after pickup; we are not liable for any loss, theft, or inability to locate the device if left disabled.</span></li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="clause-item">
+            <summary>5. High-Risk Devices, As-Is Condition & Force Majeure</summary>
+            <div class="clause-body">
+              <ol>
+                <li><strong>No Guarantee of Prior State:</strong> <span class="highlight">For devices with unknown faults (no power, boot loops, severe shorts, or liquid damage), if the device is unrepairable or repair is declined, it may not return to its pre-service condition. We are not liable for issues not attributable to our negligence.</span></li>
+                <li><strong>Liquid / Moisture Damage:</strong> Corrosion is progressive. Even if a liquid-damaged device powers on initially, disassembly or cleaning may loosen corroded joints and cause it to stop powering on. We cannot guarantee restoration to its unstable pre-service state.</li>
+                <li><strong>Board Shorts & Swollen Batteries:</strong> Severely shorted or liquid-damaged logic boards may have reduced long-term lifespan. Swollen batteries may have already deformed the enclosure, trackpad, or flex cables; replacing the battery may not 100% restore flatness.</li>
+                <li><strong>Adhesive Displays, Aging Parts & Prior Repairs:</strong> Adhesive-sealed glass (e.g., iMac), brittle hinges/clips, or pre-existing dents/cracks carry inherent risks during disassembly. Pre-existing missing screws, stripped threads, or jumper wires from prior third-party repairs will be documented and are not our responsibility.</li>
+                <li><strong>Accessories & Screen Protectors:</strong> Please remove cases, keyboard covers, adapters, and SD cards before drop-off. Screen protectors or skins may be damaged or removed during repair without compensation.</li>
+                <li><strong>Force Majeure:</strong> <span class="highlight">We are not liable for device loss or damage caused by natural disasters, fire, theft, power outages, or other force majeure events.</span></li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="clause-item">
+            <summary>6. Turnaround Time & Downtime Disclaimer</summary>
+            <div class="clause-body">
+              <ol>
+                <li>Estimated turnaround times are in business days and exclude weekends, public holidays, and Guanghua Plaza closure days.</li>
+                <li>If delays occur due to backordered chips/parts, customs clearance, or extended burn-in testing, we will update you via LINE.</li>
+                <li>Loaner devices are not provided, and we are not liable for work delays or indirect business losses caused by device downtime.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="clause-item">
+            <summary>7. 90-Day Warranty, Liability Cap & Exclusions</summary>
+            <div class="clause-body">
+              <ol>
+                <li><strong>Warranty Period:</strong> <span class="highlight">A 90-day warranty covers the same repaired issue or the specific replaced part, starting from the pickup date (or from the ready-for-pickup notice date if uncollected for over 7 days).</span></li>
+                <li><strong>Liability Cap:</strong> <span class="highlight">If the same issue recurs within the warranty period and cannot be repaired again, we will refund that specific repair fee as our maximum liability.</span></li>
+                <li><strong>Exclusions:</strong> Void if warranty seals are damaged or the device is opened by third parties. Excludes unrelated new faults, physical impact/pressure damage, new liquid exposure, faulty third-party chargers, progressive corrosion on other board areas of liquid-damaged units, software issues, and normal battery wear.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="clause-item">
+            <summary>8. Pickup Proof, Inspection & Shipping</summary>
+            <div class="clause-body">
+              <ol>
+                <li><strong>Pickup Verification:</strong> Present your claim ticket or official LINE check-in record (valid photo ID required if ticket is lost). We are not liable for unauthorized pickup due to a lost ticket.</li>
+                <li><strong>In-Store Inspection & Payment:</strong> Please inspect the serial number, cosmetic condition, and basic functions before paying and leaving. Cosmetic or cracked-screen claims raised after leaving the store cannot be verified.</li>
+                <li><strong>Shipping Policy:</strong> Pack mail-in devices securely (we record unboxing on video). For return shipments, please <strong>record a continuous, uncut unboxing video</strong> upon delivery and report any shipping damage via LINE within 24 hours.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="clause-item">
+            <summary>9. Storage Fees & Unclaimed Devices</summary>
+            <div class="clause-body">
+              <ol>
+                <li><span class="highlight">Devices left unanswered or uncollected for more than 14 days after quote or pickup notification incur a storage fee of NT$ 500 per day.</span></li>
+                <li><span class="highlight">Devices uncollected for over 30 days are deemed abandoned; the Company may dispose of or sell the device to offset repair, diagnostic, and storage fees without further notice or compensation.</span></li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="clause-item">
+            <summary>10. Governing Law & Post-Repair Reminders</summary>
+            <div class="clause-body">
+              <ol>
+                <li>These terms are governed by the laws of Taiwan (R.O.C.), with the <strong>Taiwan Taipei District Court</strong> as the court of first instance.</li>
+                <li><strong>Reminders:</strong> Keep LINE notifications enabled for quote/pickup updates; allow 5–10 minutes for in-store testing at pickup; change your login passcode, re-enable "Find My," back up your data, and use genuine or BSMI/PD-certified chargers after repair.</li>
+              </ol>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 個人資料與送出報到表單 -->
+      <section class="card form-card" id="checkin-form">
+        <h2 class="form-title">
+          <span class="zh-only">✍️ 同意條款並填寫送修報到資料</span>
+          <span class="en-only">✍️ Agree & Check In for Repair</span>
+        </h2>
+        <p class="form-subtitle">
+          <span class="zh-only">填寫後點按鈕將自動開啟 JRS 金日鑫 LINE 並帶入報到資訊，按下傳送即完成報到（故障狀況由現場人員與您核對建檔）。</span>
+          <span class="en-only">Tap the button below to open JRS Mac Repair's official LINE with your check-in details pre-filled, then press Send to complete check-in.</span>
+        </p>
+
+        <form id="repairForm" novalidate>
+          <label class="checkbox-wrap" for="agreeCheck">
+            <input type="checkbox" id="agreeCheck" required />
+            <span class="zh-only">我已詳細閱讀、同意放棄審閱期，並完全同意上述《維修服務條款與注意事項》（v2026.12）。</span>
+            <span class="en-only">I have read, understood, waived the review period, and agree to the full Repair Service Terms & Conditions (v2026.12).</span>
+          </label>
+
+          <div class="form-group">
+            <label for="customerName">
+              <span class="zh-only">姓名</span><span class="en-only">Full Name</span><span class="required-star">*</span>
+            </label>
+            <input type="text" id="customerName" name="name" placeholder="請輸入您的真實姓名" autocomplete="name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="customerPhone">
+              <span class="zh-only">聯絡電話／手機</span><span class="en-only">Phone Number</span><span class="required-star">*</span>
+            </label>
+            <input type="tel" id="customerPhone" name="phone" placeholder="例如：0912-345678（國外電話請加國碼，如 +852...）" inputmode="tel" autocomplete="tel" required />
+          </div>
+
+          <div id="errorMsg" class="error-msg"></div>
+
+          <button type="submit" class="btn-line" id="submitBtn">
+            <span class="zh-only">✅ 同意條款並前往 LINE 報到</span>
+            <span class="en-only">✅ Agree & Check In via LINE</span>
+          </button>
+        </form>
+      </section>
+
+    </div>
+
+    <!-- 畫面二：送出成功頁＋關閉「尋找」（預設隱藏，按送出後切換） -->
+    <div id="doneView">
+      <section class="card done-banner">
+        <h2 class="done-title">
+          <span class="zh-only">✅ 已開啟 LINE 並複製報到訊息</span>
+          <span class="en-only">✅ Check-in Text Copied & Opening LINE</span>
+        </h2>
+        <p class="done-desc">
+          <span class="zh-only">請在 LINE 聊天室<strong>按下「傳送」</strong>即完成報到（若為首次加入好友未自動帶入，直接貼上傳送即可）。傳送完成後，請繼續看下方的「尋找」操作：</span>
+          <span class="en-only">Please <strong>press Send</strong> in LINE to complete check-in (if adding as a new friend, paste and send). After sending, please check the "Find My" step below:</span>
+        </p>
+        <div id="previewText" class="preview-text"></div>
+        <button type="button" class="btn-line" id="reopenLineBtn">
+          <span class="zh-only">重新開啟 LINE（JRS 金日鑫）</span>
+          <span class="en-only">Reopen LINE (JRS Mac Repair)</span>
         </button>
-      </form>
-    </section>
+        <button type="button" class="btn-secondary" id="copyAgainBtn">再次複製上方報到文字</button>
+      </section>
 
-    <!-- 按下「下一步」後顯示：最後 2 步驟 -->
-    <div id="nextStepsWrap" class="next-steps-wrap">
-
-      <!-- 步驟 1：先關尋找 -->
       <section class="card findmy-card" id="findMyCard">
-        <div class="step-badge step-badge-blue">
-          <span class="zh-only">步驟 1 / 2（建議先完成）</span>
-          <span class="en-only">Step 1 / 2 (Recommended First)</span>
+        <div class="step-badge">
+          <span class="zh-only">開單等待期間即可完成</span>
+          <span class="en-only">Complete While We Open Your Ticket</span>
         </div>
         <h2 class="step-title">
-          <span class="zh-only">📍 關閉／移除「尋找我的 Mac」</span>
-          <span class="en-only">📍 Disable / Remove "Find My Mac"</span>
+          <span class="zh-only">📍 請先關閉／移除「尋找我的 Mac」</span>
+          <span class="en-only">📍 Please Disable / Remove "Find My Mac"</span>
         </h2>
 
         <div class="findmy-why">
@@ -947,12 +971,12 @@
         </div>
 
         <ol class="findmy-steps zh-only">
-          <li>點擊下方藍色按鈕開啟「尋找」App（移除完畢後，點手機左上角 <strong>◀ 返回</strong> 即可回到本頁）。</li>
+          <li>點擊下方藍色按鈕開啟「尋找」App（或 iCloud 網頁）。</li>
           <li>在「裝置」清單中，點選您本次送修的 Mac。</li>
           <li>滑到最下方點選<strong>「移除此裝置」</strong>並輸入您的 Apple ID 密碼確認即可。</li>
         </ol>
         <ol class="findmy-steps en-only">
-          <li>Tap the blue button below to open "Find My" (tap <strong>◀ Back</strong> at top-left after removing to return here).</li>
+          <li>Tap the blue button below to open "Find My" (or iCloud web).</li>
           <li>Select the Mac you are dropping off under the "Devices" tab.</li>
           <li>Scroll down, tap <strong>"Remove This Device"</strong>, and confirm with your Apple ID password.</li>
         </ol>
@@ -965,34 +989,14 @@
           <span class="zh-only">無法開啟 App？（或使用 Android 手機）點此改用 iCloud 網頁版</span>
           <span class="en-only">Can't open the app? (or on Android) Tap here for iCloud Web</span>
         </a>
-        <p class="skip-hint">
-          <span class="zh-only">※ 若設備未開啟「尋找」或已移除完成，請直接進行下方步驟 2</span>
-          <span class="en-only">* If "Find My" is already off or removed, proceed directly to Step 2 below</span>
-        </p>
       </section>
 
-      <!-- 步驟 2：前往 LINE 傳送報到 -->
-      <section class="card line-step-card" id="lineStepCard">
-        <div class="step-badge step-badge-green">
-          <span class="zh-only">步驟 2 / 2（最後一步）</span>
-          <span class="en-only">Step 2 / 2 (Final Step)</span>
-        </div>
-        <h2 class="step-title">
-          <span class="zh-only">💬 前往 LINE 傳送報到訊息</span>
-          <span class="en-only">💬 Send Check-in Message via LINE</span>
-        </h2>
-        <p class="line-step-desc">
-          <span class="zh-only">點擊下方綠色按鈕後將開啟 JRS 金日鑫 LINE 聊天室並帶入以下報到文字，<strong>按下「傳送」</strong>即完成報到！（若為首次加好友未自動帶入，請直接貼上傳送）</span>
-          <span class="en-only">Tap the green button below to open JRS Mac Repair's LINE chat with the text below pre-filled, then <strong>press Send</strong> to finish! (If adding as a new friend, simply paste and send.)</span>
-        </p>
-        <div id="previewText" class="preview-text"></div>
-        <button type="button" class="btn-line" id="goLineBtn">
-          <span class="zh-only">✅ 前往 LINE 傳送報到</span>
-          <span class="en-only">✅ Open LINE & Send Check-in</span>
+      <div class="back-link-wrap">
+        <button type="button" class="back-link-btn" id="backToTermsBtn">
+          <span class="zh-only">← 返回重新查看條款或修改資料</span>
+          <span class="en-only">← Back to Terms or Edit Info</span>
         </button>
-        <button type="button" class="btn-secondary" id="copyAgainBtn">複製上方報到文字</button>
-      </section>
-
+      </div>
     </div>
 
     <!-- 門市資訊 -->
@@ -1055,8 +1059,8 @@
         errName: "請輸入您的姓名。",
         errTwPhone: "台灣手機號碼需為 10 碼（例如：0912-345678）。",
         errOtherPhone: "請輸入正確的聯絡電話（國外電話請加上國碼，如 +852...）。",
-        copyBtn: "複製上方報到文字",
-        copyOk: "✅ 已複製！前往 LINE 貼上送出即可",
+        copyBtn: "再次複製上方報到文字",
+        copyOk: "✅ 已複製！請切換到 LINE 貼上送出",
         copyFail: "請手動長按上方文字複製"
       },
       en: {
@@ -1069,8 +1073,8 @@
         errName: "Please enter your name.",
         errTwPhone: "Taiwan mobile numbers must be 10 digits (e.g. 0912-345678).",
         errOtherPhone: "Please enter a valid phone number (include country code for international numbers).",
-        copyBtn: "Copy Check-in Text",
-        copyOk: "✅ Copied! Paste and send in LINE",
+        copyBtn: "Copy Check-in Text Again",
+        copyOk: "✅ Copied! Switch to LINE and paste to send",
         copyFail: "Please long-press the text above to copy"
       }
     };
@@ -1079,8 +1083,10 @@
     let isAllOpen = false;
     let lastLineUrl = "";
     let lastMessageText = "";
-    let lastPayload = null;
 
+    const webviewBanner = document.getElementById("webviewBanner");
+    const mainTermsView = document.getElementById("mainTermsView");
+    const doneView = document.getElementById("doneView");
     const toggleAllBtn = document.getElementById("toggleAllBtn");
     const allDetails = document.querySelectorAll("details.clause-item");
     const form = document.getElementById("repairForm");
@@ -1088,12 +1094,11 @@
     const nameInput = document.getElementById("customerName");
     const phoneInput = document.getElementById("customerPhone");
     const errorMsg = document.getElementById("errorMsg");
-    const nextStepsWrap = document.getElementById("nextStepsWrap");
-    const findMyCard = document.getElementById("findMyCard");
-    const openFindMyBtn = document.getElementById("openFindMyBtn");
     const previewText = document.getElementById("previewText");
-    const goLineBtn = document.getElementById("goLineBtn");
+    const reopenLineBtn = document.getElementById("reopenLineBtn");
     const copyAgainBtn = document.getElementById("copyAgainBtn");
+    const openFindMyBtn = document.getElementById("openFindMyBtn");
+    const backToTermsBtn = document.getElementById("backToTermsBtn");
 
     function setLang(lang) {
       currentLang = lang === "en" ? "en" : "zh";
@@ -1111,9 +1116,15 @@
       clearError();
     }
 
-    (function initLang() {
+    (function init() {
       const browserLang = (navigator.language || navigator.userLanguage || "zh").toLowerCase();
       setLang(browserLang.startsWith("zh") ? "zh" : "en");
+
+      // 偵測是否在 LINE 內建瀏覽器中開啟
+      const ua = navigator.userAgent || "";
+      if (/Line\//i.test(ua)) {
+        webviewBanner.style.display = "block";
+      }
     })();
 
     toggleAllBtn.addEventListener("click", function () {
@@ -1134,6 +1145,7 @@
       }
     });
 
+    // 一鍵開啟「尋找」App（iOS 開 App，Android/電腦開 iCloud 網頁版）
     openFindMyBtn.addEventListener("click", function () {
       const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
         (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -1142,6 +1154,13 @@
       } else {
         window.open("https://www.icloud.com/find/", "_blank", "noopener");
       }
+    });
+
+    // 返回條款頁面
+    backToTermsBtn.addEventListener("click", function () {
+      doneView.style.display = "none";
+      mainTermsView.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
     function showError(msg) {
@@ -1190,7 +1209,7 @@
     }
 
     function syncToRagicIfEnabled(payload) {
-      if (!CONFIG.RAGIC_WEBHOOK_URL || !payload) return;
+      if (!CONFIG.RAGIC_WEBHOOK_URL) return;
       try {
         const data = JSON.stringify(payload);
         if (navigator.sendBeacon) {
@@ -1208,7 +1227,6 @@
       } catch (e) {}
     }
 
-    // 表單送出：不直接跳轉 LINE，而是展開「步驟 1（關尋找）＋ 步驟 2（前往 LINE）」
     form.addEventListener("submit", async function (e) {
       e.preventDefault();
       clearError();
@@ -1267,28 +1285,30 @@
         ? "https://line.me/R/oaMessage/" + CONFIG.LINE_ID + "/?" + encodeURIComponent(message)
         : CONFIG.LINE_PAGE_URL;
 
-      lastPayload = {
+      previewText.textContent = message;
+
+      // 先切換為「送出成功＋關閉尋找」專屬畫面並捲至頂部
+      mainTermsView.style.display = "none";
+      doneView.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "instant" });
+
+      await copyToClipboard(message);
+
+      syncToRagicIfEnabled({
         name: name,
         phone: formattedPhone,
         lang: currentLang,
         version: CONFIG.TERMS_VERSION,
         agreedAt: timestamp
-      };
+      });
 
-      previewText.textContent = message;
-      nextStepsWrap.style.display = "block";
-
-      // 預先複製到剪貼簿，並平順捲動到「步驟 1：關閉尋找」
-      await copyToClipboard(message);
-      findMyCard.scrollIntoView({ behavior: "smooth", block: "start" });
+      window.location.href = lastLineUrl;
     });
 
-    // 步驟 2 按鈕：最後才跳轉 LINE
-    goLineBtn.addEventListener("click", async function () {
-      if (!lastLineUrl) return;
-      await copyToClipboard(lastMessageText);
-      syncToRagicIfEnabled(lastPayload);
-      window.location.href = lastLineUrl;
+    reopenLineBtn.addEventListener("click", function () {
+      if (lastLineUrl) {
+        window.location.href = lastLineUrl;
+      }
     });
 
     copyAgainBtn.addEventListener("click", async function () {
