@@ -11,6 +11,8 @@
       --navy-light: #1b3f63;
       --accent: #06c755;
       --accent-hover: #05a847;
+      --apple-blue: #0071e3;
+      --apple-blue-hover: #005bb5;
       --warn-bg: #fff8e6;
       --warn-border: #f5c542;
       --warn-text: #7a5200;
@@ -52,7 +54,6 @@
       text-align: center;
     }
 
-    /* 語系切換按鈕 */
     .lang-bar {
       display: flex;
       justify-content: flex-end;
@@ -440,6 +441,102 @@
       margin-bottom: 10px;
     }
 
+    /* 送出後單獨出現的「關閉尋找」引導卡片 */
+    .findmy-card {
+      display: none;
+      border: 2px solid var(--apple-blue);
+      background: #f5faff;
+    }
+
+    .findmy-badge {
+      display: inline-block;
+      background: var(--apple-blue);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .findmy-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0 0 8px;
+    }
+
+    .findmy-why {
+      background: #ffffff;
+      border: 1px solid #cfe2ff;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 13.5px;
+      color: #2d3748;
+    }
+
+    .findmy-why-title {
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0 0 6px;
+      font-size: 14px;
+    }
+
+    .findmy-why ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .findmy-why li {
+      margin-bottom: 5px;
+    }
+
+    .findmy-why li:last-child {
+      margin-bottom: 0;
+    }
+
+    .findmy-steps {
+      font-size: 13.5px;
+      color: #1e293b;
+      margin: 0 0 14px;
+      padding-left: 18px;
+    }
+
+    .findmy-steps li {
+      margin-bottom: 4px;
+    }
+
+    .btn-findmy {
+      width: 100%;
+      background-color: var(--apple-blue);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(0, 113, 227, 0.25);
+    }
+
+    .btn-findmy:hover {
+      background-color: var(--apple-blue-hover);
+    }
+
+    .findmy-fallback-link {
+      display: block;
+      text-align: center;
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--apple-blue);
+      text-decoration: underline;
+    }
+
     .footer {
       text-align: center;
       font-size: 12px;
@@ -471,8 +568,8 @@
       <span class="en-only">Please review the terms below, fill in your info, and check in via LINE</span>
     </p>
     <div class="version-badge">
-      <span class="zh-only">條款版本：v2026.12 ｜ 最後更新：2026/12/18</span>
-      <span class="en-only">Version: v2026.12 ｜ Updated: Dec 18, 2026</span>
+      <span class="zh-only">條款版本：v2026.12 ｜ 最後更新：2026/12/20</span>
+      <span class="en-only">Version: v2026.12 ｜ Updated: Dec 20, 2026</span>
     </div>
   </header>
 
@@ -808,6 +905,55 @@
       </div>
     </section>
 
+    <!-- 送出表單後單獨出現：關閉「尋找我的 Mac」引導卡片 -->
+    <section class="card findmy-card" id="findMyCard">
+      <div class="findmy-badge">
+        <span class="zh-only">下一步｜開單等待期間即可完成</span>
+        <span class="en-only">Next Step｜Complete While We Open Your Ticket</span>
+      </div>
+      <h2 class="findmy-title">
+        <span class="zh-only">📍 請先關閉／移除「尋找我的 Mac」</span>
+        <span class="en-only">📍 Please Disable / Remove "Find My Mac"</span>
+      </h2>
+
+      <div class="findmy-why">
+        <p class="findmy-why-title">
+          <span class="zh-only">為什麼送修前需要移除「尋找」？</span>
+          <span class="en-only">Why do we need to remove "Find My" before repair?</span>
+        </p>
+        <ul class="zh-only">
+          <li><strong>Apple 原廠規範：</strong>進行 Apple IRP 原廠零件配對、系統校準或檢測回復時，系統會強制檢查「尋找」狀態，未關閉將無法建單或完成校準。</li>
+          <li><strong>保護您的帳號隱私：</strong>本店<strong>絕不索取或留存您的 Apple ID 密碼</strong>，由您本人在自己手機上操作移除最安全。</li>
+          <li><strong>取件後可隨時加回：</strong>此操作僅解除防盜鎖定，不會刪除 iCloud 雲端資料；完修取回電腦後重新開啟「尋找」即可。</li>
+        </ul>
+        <ul class="en-only">
+          <li><strong>Apple Service Requirement:</strong> Apple IRP genuine part pairing, system calibration, and diagnostics require "Find My" to be turned off—otherwise the system blocks repair completion.</li>
+          <li><strong>Account Privacy:</strong> We <strong>NEVER ask for or store your Apple ID password</strong>. Removing it directly on your own phone keeps your account completely secure.</li>
+          <li><strong>Easy to Re-enable:</strong> This only temporarily lifts Activation Lock and does not delete iCloud data. Simply turn "Find My" back on after pickup.</li>
+        </ul>
+      </div>
+
+      <ol class="findmy-steps zh-only">
+        <li>點擊下方藍色按鈕開啟「尋找」App（或 iCloud 網頁）。</li>
+        <li>在「裝置」清單中，點選您本次送修的 Mac。</li>
+        <li>滑到最下方點選<strong>「移除此裝置」</strong>並輸入您的 Apple ID 密碼確認即可。</li>
+      </ol>
+      <ol class="findmy-steps en-only">
+        <li>Tap the blue button below to open the "Find My" app (or iCloud web).</li>
+        <li>Select the Mac you are dropping off under the "Devices" tab.</li>
+        <li>Scroll down, tap <strong>"Remove This Device"</strong>, and confirm with your Apple ID password.</li>
+      </ol>
+
+      <button type="button" class="btn-findmy" id="openFindMyBtn">
+        <span class="zh-only">🔎 一鍵開啟「尋找」App</span>
+        <span class="en-only">🔎 Open "Find My" App</span>
+      </button>
+      <a class="findmy-fallback-link" href="https://www.icloud.com/find/" target="_blank" rel="noopener">
+        <span class="zh-only">無法開啟 App？（或使用 Android 手機）點此改用 iCloud 網頁版</span>
+        <span class="en-only">Can't open the app? (or on Android) Tap here for iCloud Web</span>
+      </a>
+    </section>
+
     <!-- 門市資訊 -->
     <section class="card">
       <div class="part-header-row">
@@ -854,7 +1000,7 @@
       LINE_ID: "@qzs8714g",
       LINE_PAGE_URL: "https://page.line.me/qzs8714g",
       TERMS_VERSION: "v2026.12",
-      RAGIC_WEBHOOK_URL: "https://jrs-repair-board.vercel.app/api/checkin"
+      RAGIC_WEBHOOK_URL: ""
     };
 
     const I18N = {
@@ -899,6 +1045,8 @@
     const phoneInput = document.getElementById("customerPhone");
     const errorMsg = document.getElementById("errorMsg");
     const fallbackBox = document.getElementById("fallbackBox");
+    const findMyCard = document.getElementById("findMyCard");
+    const openFindMyBtn = document.getElementById("openFindMyBtn");
     const previewText = document.getElementById("previewText");
     const reopenLineBtn = document.getElementById("reopenLineBtn");
     const copyAgainBtn = document.getElementById("copyAgainBtn");
@@ -922,7 +1070,6 @@
       clearError();
     }
 
-    // 自動依手機瀏覽器語系切換（非中文語系自動顯示英文）
     (function initLang() {
       const browserLang = (navigator.language || navigator.userLanguage || "zh").toLowerCase();
       setLang(browserLang.startsWith("zh") ? "zh" : "en");
@@ -944,6 +1091,17 @@
         phoneInput.value = digits.length > 4
           ? digits.slice(0, 4) + "-" + digits.slice(4)
           : digits;
+      }
+    });
+
+    // 一鍵開啟「尋找」App（iOS 開 App，Android/電腦開 iCloud 網頁版）
+    openFindMyBtn.addEventListener("click", function () {
+      const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      if (isIOS) {
+        window.location.href = "findmy://devices";
+      } else {
+        window.open("https://www.icloud.com/find/", "_blank", "noopener");
       }
     });
 
@@ -992,27 +1150,23 @@
       }
     }
 
-    async function syncToRagicIfEnabled(payload) {
+    function syncToRagicIfEnabled(payload) {
       if (!CONFIG.RAGIC_WEBHOOK_URL) return;
-      const data = JSON.stringify(payload);
       try {
-        await Promise.race([
+        const data = JSON.stringify(payload);
+        if (navigator.sendBeacon) {
+          const blob = new Blob([data], { type: "text/plain;charset=UTF-8" });
+          navigator.sendBeacon(CONFIG.RAGIC_WEBHOOK_URL, blob);
+        } else {
           fetch(CONFIG.RAGIC_WEBHOOK_URL, {
             method: "POST",
+            mode: "no-cors",
             keepalive: true,
             headers: { "Content-Type": "text/plain;charset=UTF-8" },
             body: data
-          }),
-          new Promise((resolve) => setTimeout(resolve, 800))
-        ]);
-      } catch (e) {
-        try {
-          if (navigator.sendBeacon) {
-            const blob = new Blob([data], { type: "text/plain;charset=UTF-8" });
-            navigator.sendBeacon(CONFIG.RAGIC_WEBHOOK_URL, blob);
-          }
-        } catch (err) {}
-      }
+          }).catch(() => {});
+        }
+      } catch (e) {}
     }
 
     form.addEventListener("submit", async function (e) {
@@ -1075,16 +1229,20 @@
 
       previewText.textContent = message;
       fallbackBox.style.display = "block";
+      findMyCard.style.display = "block";
 
       await copyToClipboard(message);
 
-      await syncToRagicIfEnabled({
+      syncToRagicIfEnabled({
         name: name,
         phone: formattedPhone,
         lang: currentLang,
         version: CONFIG.TERMS_VERSION,
         agreedAt: timestamp
       });
+
+      // 先捲動到「關閉尋找」卡片位置，方便客人從 LINE 切回來時一眼看到
+      findMyCard.scrollIntoView({ behavior: "smooth", block: "start" });
 
       window.location.href = lastLineUrl;
     });
