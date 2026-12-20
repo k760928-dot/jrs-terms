@@ -375,6 +375,27 @@
       border-radius: 8px;
     }
 
+    .btn-primary {
+      width: 100%;
+      background-color: var(--navy);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(15, 41, 66, 0.22);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--navy-light);
+    }
+
     .btn-line {
       width: 100%;
       background-color: var(--accent);
@@ -409,57 +430,40 @@
       margin-top: 10px;
     }
 
-    .fallback-box {
+    /* 最後 2 步驟容器（預設隱藏，按下一步後顯示） */
+    .next-steps-wrap {
       display: none;
-      margin-top: 16px;
-      padding: 14px;
-      background: #f0fdf4;
-      border: 1.5px solid #86efac;
-      border-radius: 12px;
     }
 
-    .fallback-box h4 {
-      margin: 0 0 6px;
-      color: #166534;
-      font-size: 14.5px;
-    }
-
-    .fallback-box p {
-      margin: 0 0 10px;
-      font-size: 13px;
-      color: #15803d;
-    }
-
-    .preview-text {
-      background: #ffffff;
-      border: 1px dashed #86efac;
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 13px;
-      white-space: pre-wrap;
-      color: #1f2937;
-      margin-bottom: 10px;
-    }
-
-    /* 送出後單獨出現的「關閉尋找」引導卡片 */
-    .findmy-card {
-      display: none;
-      border: 2px solid var(--apple-blue);
-      background: #f5faff;
-    }
-
-    .findmy-badge {
+    .step-badge {
       display: inline-block;
-      background: var(--apple-blue);
       color: #ffffff;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       padding: 3px 10px;
       border-radius: 999px;
       margin-bottom: 8px;
     }
 
-    .findmy-title {
+    .step-badge-blue {
+      background: var(--apple-blue);
+    }
+
+    .step-badge-green {
+      background: var(--accent);
+    }
+
+    .findmy-card {
+      border: 2px solid var(--apple-blue);
+      background: #f5faff;
+    }
+
+    .line-step-card {
+      border: 2px solid var(--accent);
+      background: #f0fdf4;
+    }
+
+    .step-title {
       font-size: 17px;
       font-weight: 700;
       color: var(--navy);
@@ -537,6 +541,30 @@
       text-decoration: underline;
     }
 
+    .skip-hint {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 8px 0 0;
+    }
+
+    .line-step-desc {
+      margin: 0 0 10px;
+      font-size: 13.5px;
+      color: #166534;
+    }
+
+    .preview-text {
+      background: #ffffff;
+      border: 1px dashed #86efac;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      white-space: pre-wrap;
+      color: #1f2937;
+      margin-bottom: 12px;
+    }
+
     .footer {
       text-align: center;
       font-size: 12px;
@@ -564,8 +592,8 @@
       <span class="en-only">JRS Mac Repair｜Service Terms</span>
     </h1>
     <p>
-      <span class="zh-only">請詳閱重點並同意放棄審閱期，填寫資料後前往 LINE 完成報到</span>
-      <span class="en-only">Please review the terms below, fill in your info, and check in via LINE</span>
+      <span class="zh-only">請詳閱重點並同意放棄審閱期，填寫資料後依序完成報到</span>
+      <span class="en-only">Please review the terms below and complete your check-in</span>
     </p>
     <div class="version-badge">
       <span class="zh-only">條款版本：v2026.12 ｜ 最後更新：2026/12/20</span>
@@ -846,15 +874,15 @@
       </div>
     </section>
 
-    <!-- 個人資料與送出報到表單 -->
+    <!-- 個人資料表單 -->
     <section class="card form-card" id="checkin-form">
       <h2 class="form-title">
         <span class="zh-only">✍️ 同意條款並填寫送修報到資料</span>
-        <span class="en-only">✍️ Agree & Check In for Repair</span>
+        <span class="en-only">✍️ Agree & Enter Check-in Info</span>
       </h2>
       <p class="form-subtitle">
-        <span class="zh-only">填寫後點按鈕將自動開啟 JRS 金日鑫 LINE 並帶入報到資訊，按下傳送即完成報到（故障狀況由現場人員與您核對建檔）。</span>
-        <span class="en-only">Tap the button below to open JRS Mac Repair's official LINE with your check-in details pre-filled, then press Send to complete check-in.</span>
+        <span class="zh-only">填寫完成後點擊「下一步」，依序關閉「尋找」並前往 LINE 傳送報到即完成（故障狀況由現場人員與您核對建檔）。</span>
+        <span class="en-only">Fill in your info and tap "Next" to disable "Find My" (if needed) and send your check-in via LINE.</span>
       </p>
 
       <form id="repairForm" novalidate>
@@ -880,79 +908,92 @@
 
         <div id="errorMsg" class="error-msg"></div>
 
-        <button type="submit" class="btn-line" id="submitBtn">
-          <span class="zh-only">✅ 同意條款並前往 LINE 報到</span>
-          <span class="en-only">✅ Agree & Check In via LINE</span>
+        <button type="submit" class="btn-primary" id="submitBtn">
+          <span class="zh-only">下一步：關閉「尋找」與前往 LINE 報到 ➜</span>
+          <span class="en-only">Next: Disable "Find My" & Check In via LINE ➜</span>
         </button>
       </form>
+    </section>
 
-      <!-- 新好友與電腦版防呆面板 -->
-      <div id="fallbackBox" class="fallback-box">
-        <h4>
-          <span class="zh-only">📋 已為您複製報到文字，正在開啟 LINE...</span>
-          <span class="en-only">📋 Check-in text copied! Opening LINE...</span>
-        </h4>
-        <p>
-          <span class="zh-only">若您是<strong>首次加入好友</strong>或使用電腦瀏覽，進入聊天室後若輸入框未自動帶入文字，請直接在對話框「貼上並傳送」即可！</span>
-          <span class="en-only">If you are <strong>adding us as a new friend</strong> or using a desktop browser and the message isn't pre-filled, simply paste and send it in the chat!</span>
+    <!-- 按下「下一步」後顯示：最後 2 步驟 -->
+    <div id="nextStepsWrap" class="next-steps-wrap">
+
+      <!-- 步驟 1：先關尋找 -->
+      <section class="card findmy-card" id="findMyCard">
+        <div class="step-badge step-badge-blue">
+          <span class="zh-only">步驟 1 / 2（建議先完成）</span>
+          <span class="en-only">Step 1 / 2 (Recommended First)</span>
+        </div>
+        <h2 class="step-title">
+          <span class="zh-only">📍 關閉／移除「尋找我的 Mac」</span>
+          <span class="en-only">📍 Disable / Remove "Find My Mac"</span>
+        </h2>
+
+        <div class="findmy-why">
+          <p class="findmy-why-title">
+            <span class="zh-only">為什麼送修前需要移除「尋找」？</span>
+            <span class="en-only">Why do we need to remove "Find My" before repair?</span>
+          </p>
+          <ul class="zh-only">
+            <li><strong>Apple 原廠規範：</strong>進行 Apple IRP 原廠零件配對、系統校準或檢測回復時，系統會強制檢查「尋找」狀態，未關閉將無法建單或完成校準。</li>
+            <li><strong>保護您的帳號隱私：</strong>本店<strong>絕不索取或留存您的 Apple ID 密碼</strong>，由您本人在自己手機上操作移除最安全。</li>
+            <li><strong>取件後可隨時加回：</strong>此操作僅解除防盜鎖定，不會刪除 iCloud 雲端資料；完修取回電腦後重新開啟「尋找」即可。</li>
+          </ul>
+          <ul class="en-only">
+            <li><strong>Apple Service Requirement:</strong> Apple IRP genuine part pairing, system calibration, and diagnostics require "Find My" to be turned off—otherwise the system blocks repair completion.</li>
+            <li><strong>Account Privacy:</strong> We <strong>NEVER ask for or store your Apple ID password</strong>. Removing it directly on your own phone keeps your account completely secure.</li>
+            <li><strong>Easy to Re-enable:</strong> This only temporarily lifts Activation Lock and does not delete iCloud data. Simply turn "Find My" back on after pickup.</li>
+          </ul>
+        </div>
+
+        <ol class="findmy-steps zh-only">
+          <li>點擊下方藍色按鈕開啟「尋找」App（移除完畢後，點手機左上角 <strong>◀ 返回</strong> 即可回到本頁）。</li>
+          <li>在「裝置」清單中，點選您本次送修的 Mac。</li>
+          <li>滑到最下方點選<strong>「移除此裝置」</strong>並輸入您的 Apple ID 密碼確認即可。</li>
+        </ol>
+        <ol class="findmy-steps en-only">
+          <li>Tap the blue button below to open "Find My" (tap <strong>◀ Back</strong> at top-left after removing to return here).</li>
+          <li>Select the Mac you are dropping off under the "Devices" tab.</li>
+          <li>Scroll down, tap <strong>"Remove This Device"</strong>, and confirm with your Apple ID password.</li>
+        </ol>
+
+        <button type="button" class="btn-findmy" id="openFindMyBtn">
+          <span class="zh-only">🔎 一鍵開啟「尋找」App</span>
+          <span class="en-only">🔎 Open "Find My" App</span>
+        </button>
+        <a class="findmy-fallback-link" href="https://www.icloud.com/find/" target="_blank" rel="noopener">
+          <span class="zh-only">無法開啟 App？（或使用 Android 手機）點此改用 iCloud 網頁版</span>
+          <span class="en-only">Can't open the app? (or on Android) Tap here for iCloud Web</span>
+        </a>
+        <p class="skip-hint">
+          <span class="zh-only">※ 若設備未開啟「尋找」或已移除完成，請直接進行下方步驟 2</span>
+          <span class="en-only">* If "Find My" is already off or removed, proceed directly to Step 2 below</span>
+        </p>
+      </section>
+
+      <!-- 步驟 2：前往 LINE 傳送報到 -->
+      <section class="card line-step-card" id="lineStepCard">
+        <div class="step-badge step-badge-green">
+          <span class="zh-only">步驟 2 / 2（最後一步）</span>
+          <span class="en-only">Step 2 / 2 (Final Step)</span>
+        </div>
+        <h2 class="step-title">
+          <span class="zh-only">💬 前往 LINE 傳送報到訊息</span>
+          <span class="en-only">💬 Send Check-in Message via LINE</span>
+        </h2>
+        <p class="line-step-desc">
+          <span class="zh-only">點擊下方綠色按鈕後將開啟 JRS 金日鑫 LINE 聊天室並帶入以下報到文字，<strong>按下「傳送」</strong>即完成報到！（若為首次加好友未自動帶入，請直接貼上傳送）</span>
+          <span class="en-only">Tap the green button below to open JRS Mac Repair's LINE chat with the text below pre-filled, then <strong>press Send</strong> to finish! (If adding as a new friend, simply paste and send.)</span>
         </p>
         <div id="previewText" class="preview-text"></div>
-        <button type="button" class="btn-line" id="reopenLineBtn">
-          <span class="zh-only">重新開啟 LINE（JRS 金日鑫）</span>
-          <span class="en-only">Reopen LINE (JRS Mac Repair)</span>
+        <button type="button" class="btn-line" id="goLineBtn">
+          <span class="zh-only">✅ 前往 LINE 傳送報到</span>
+          <span class="en-only">✅ Open LINE & Send Check-in</span>
         </button>
-        <button type="button" class="btn-secondary" id="copyAgainBtn">再次複製上方報到文字</button>
-      </div>
-    </section>
+        <button type="button" class="btn-secondary" id="copyAgainBtn">複製上方報到文字</button>
+      </section>
 
-    <!-- 送出表單後單獨出現：關閉「尋找我的 Mac」引導卡片 -->
-    <section class="card findmy-card" id="findMyCard">
-      <div class="findmy-badge">
-        <span class="zh-only">下一步｜開單等待期間即可完成</span>
-        <span class="en-only">Next Step｜Complete While We Open Your Ticket</span>
-      </div>
-      <h2 class="findmy-title">
-        <span class="zh-only">📍 請先關閉／移除「尋找我的 Mac」</span>
-        <span class="en-only">📍 Please Disable / Remove "Find My Mac"</span>
-      </h2>
-
-      <div class="findmy-why">
-        <p class="findmy-why-title">
-          <span class="zh-only">為什麼送修前需要移除「尋找」？</span>
-          <span class="en-only">Why do we need to remove "Find My" before repair?</span>
-        </p>
-        <ul class="zh-only">
-          <li><strong>Apple 原廠規範：</strong>進行 Apple IRP 原廠零件配對、系統校準或檢測回復時，系統會強制檢查「尋找」狀態，未關閉將無法建單或完成校準。</li>
-          <li><strong>保護您的帳號隱私：</strong>本店<strong>絕不索取或留存您的 Apple ID 密碼</strong>，由您本人在自己手機上操作移除最安全。</li>
-          <li><strong>取件後可隨時加回：</strong>此操作僅解除防盜鎖定，不會刪除 iCloud 雲端資料；完修取回電腦後重新開啟「尋找」即可。</li>
-        </ul>
-        <ul class="en-only">
-          <li><strong>Apple Service Requirement:</strong> Apple IRP genuine part pairing, system calibration, and diagnostics require "Find My" to be turned off—otherwise the system blocks repair completion.</li>
-          <li><strong>Account Privacy:</strong> We <strong>NEVER ask for or store your Apple ID password</strong>. Removing it directly on your own phone keeps your account completely secure.</li>
-          <li><strong>Easy to Re-enable:</strong> This only temporarily lifts Activation Lock and does not delete iCloud data. Simply turn "Find My" back on after pickup.</li>
-        </ul>
-      </div>
-
-      <ol class="findmy-steps zh-only">
-        <li>點擊下方藍色按鈕開啟「尋找」App（或 iCloud 網頁）。</li>
-        <li>在「裝置」清單中，點選您本次送修的 Mac。</li>
-        <li>滑到最下方點選<strong>「移除此裝置」</strong>並輸入您的 Apple ID 密碼確認即可。</li>
-      </ol>
-      <ol class="findmy-steps en-only">
-        <li>Tap the blue button below to open the "Find My" app (or iCloud web).</li>
-        <li>Select the Mac you are dropping off under the "Devices" tab.</li>
-        <li>Scroll down, tap <strong>"Remove This Device"</strong>, and confirm with your Apple ID password.</li>
-      </ol>
-
-      <button type="button" class="btn-findmy" id="openFindMyBtn">
-        <span class="zh-only">🔎 一鍵開啟「尋找」App</span>
-        <span class="en-only">🔎 Open "Find My" App</span>
-      </button>
-      <a class="findmy-fallback-link" href="https://www.icloud.com/find/" target="_blank" rel="noopener">
-        <span class="zh-only">無法開啟 App？（或使用 Android 手機）點此改用 iCloud 網頁版</span>
-        <span class="en-only">Can't open the app? (or on Android) Tap here for iCloud Web</span>
-      </a>
-    </section>
+    </div>
 
     <!-- 門市資訊 -->
     <section class="card">
@@ -1014,8 +1055,8 @@
         errName: "請輸入您的姓名。",
         errTwPhone: "台灣手機號碼需為 10 碼（例如：0912-345678）。",
         errOtherPhone: "請輸入正確的聯絡電話（國外電話請加上國碼，如 +852...）。",
-        copyBtn: "再次複製上方報到文字",
-        copyOk: "✅ 已複製！請切換到 LINE 貼上送出",
+        copyBtn: "複製上方報到文字",
+        copyOk: "✅ 已複製！前往 LINE 貼上送出即可",
         copyFail: "請手動長按上方文字複製"
       },
       en: {
@@ -1028,14 +1069,17 @@
         errName: "Please enter your name.",
         errTwPhone: "Taiwan mobile numbers must be 10 digits (e.g. 0912-345678).",
         errOtherPhone: "Please enter a valid phone number (include country code for international numbers).",
-        copyBtn: "Copy Check-in Text Again",
-        copyOk: "✅ Copied! Switch to LINE and paste to send",
+        copyBtn: "Copy Check-in Text",
+        copyOk: "✅ Copied! Paste and send in LINE",
         copyFail: "Please long-press the text above to copy"
       }
     };
 
     let currentLang = "zh";
     let isAllOpen = false;
+    let lastLineUrl = "";
+    let lastMessageText = "";
+    let lastPayload = null;
 
     const toggleAllBtn = document.getElementById("toggleAllBtn");
     const allDetails = document.querySelectorAll("details.clause-item");
@@ -1044,15 +1088,12 @@
     const nameInput = document.getElementById("customerName");
     const phoneInput = document.getElementById("customerPhone");
     const errorMsg = document.getElementById("errorMsg");
-    const fallbackBox = document.getElementById("fallbackBox");
+    const nextStepsWrap = document.getElementById("nextStepsWrap");
     const findMyCard = document.getElementById("findMyCard");
     const openFindMyBtn = document.getElementById("openFindMyBtn");
     const previewText = document.getElementById("previewText");
-    const reopenLineBtn = document.getElementById("reopenLineBtn");
+    const goLineBtn = document.getElementById("goLineBtn");
     const copyAgainBtn = document.getElementById("copyAgainBtn");
-
-    let lastLineUrl = "";
-    let lastMessageText = "";
 
     function setLang(lang) {
       currentLang = lang === "en" ? "en" : "zh";
@@ -1083,7 +1124,6 @@
       toggleAllBtn.textContent = isAllOpen ? I18N[currentLang].collapseAll : I18N[currentLang].expandAll;
     });
 
-    // 輸入時即時格式化：09 開頭自動轉 09xx-xxxxxx，國外電話則保留原樣
     phoneInput.addEventListener("input", function () {
       const val = phoneInput.value.trim();
       if (val.startsWith("09")) {
@@ -1094,7 +1134,6 @@
       }
     });
 
-    // 一鍵開啟「尋找」App（iOS 開 App，Android/電腦開 iCloud 網頁版）
     openFindMyBtn.addEventListener("click", function () {
       const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
         (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -1151,7 +1190,7 @@
     }
 
     function syncToRagicIfEnabled(payload) {
-      if (!CONFIG.RAGIC_WEBHOOK_URL) return;
+      if (!CONFIG.RAGIC_WEBHOOK_URL || !payload) return;
       try {
         const data = JSON.stringify(payload);
         if (navigator.sendBeacon) {
@@ -1169,6 +1208,7 @@
       } catch (e) {}
     }
 
+    // 表單送出：不直接跳轉 LINE，而是展開「步驟 1（關尋找）＋ 步驟 2（前往 LINE）」
     form.addEventListener("submit", async function (e) {
       e.preventDefault();
       clearError();
@@ -1227,30 +1267,28 @@
         ? "https://line.me/R/oaMessage/" + CONFIG.LINE_ID + "/?" + encodeURIComponent(message)
         : CONFIG.LINE_PAGE_URL;
 
-      previewText.textContent = message;
-      fallbackBox.style.display = "block";
-      findMyCard.style.display = "block";
-
-      await copyToClipboard(message);
-
-      syncToRagicIfEnabled({
+      lastPayload = {
         name: name,
         phone: formattedPhone,
         lang: currentLang,
         version: CONFIG.TERMS_VERSION,
         agreedAt: timestamp
-      });
+      };
 
-      // 先捲動到「關閉尋找」卡片位置，方便客人從 LINE 切回來時一眼看到
+      previewText.textContent = message;
+      nextStepsWrap.style.display = "block";
+
+      // 預先複製到剪貼簿，並平順捲動到「步驟 1：關閉尋找」
+      await copyToClipboard(message);
       findMyCard.scrollIntoView({ behavior: "smooth", block: "start" });
-
-      window.location.href = lastLineUrl;
     });
 
-    reopenLineBtn.addEventListener("click", function () {
-      if (lastLineUrl) {
-        window.location.href = lastLineUrl;
-      }
+    // 步驟 2 按鈕：最後才跳轉 LINE
+    goLineBtn.addEventListener("click", async function () {
+      if (!lastLineUrl) return;
+      await copyToClipboard(lastMessageText);
+      syncToRagicIfEnabled(lastPayload);
+      window.location.href = lastLineUrl;
     });
 
     copyAgainBtn.addEventListener("click", async function () {
