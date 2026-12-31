@@ -375,6 +375,33 @@
       box-shadow: 0 0 0 3px rgba(15, 41, 66, 0.12);
     }
 
+    .name-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .name-row input[type="text"] {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .name-row select {
+      width: 96px;
+      flex-shrink: 0;
+      padding: 12px 10px;
+      font-size: 16px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--text);
+      outline: none;
+    }
+
+    .name-row select:focus {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(15, 41, 66, 0.12);
+    }
+
     .error-msg {
       display: none;
       color: var(--danger);
@@ -421,7 +448,7 @@
       margin-top: 10px;
     }
 
-    /* 送出後專屬畫面（預設隱藏） */
+    /* 送出後專屬畫面（預設隱藏，已移除預覽訊息框） */
     #doneView {
       display: none;
     }
@@ -443,7 +470,6 @@
       font-size: 13.5px;
       color: #15803d;
     }
-
 
     .findmy-card {
       border: 2px solid var(--apple-blue);
@@ -893,7 +919,13 @@
             <label for="customerName">
               <span class="zh-only">姓名</span><span class="en-only">Full Name</span><span class="required-star">*</span>
             </label>
-            <input type="text" id="customerName" name="name" placeholder="請輸入您的真實姓名" autocomplete="name" required />
+            <div class="name-row">
+              <input type="text" id="customerName" name="name" placeholder="請輸入您的真實姓名" autocomplete="name" required />
+              <select id="customerTitle" name="title" aria-label="稱謂">
+                <option value="先生" data-zh="先生" data-en="Mr.">先生</option>
+                <option value="小姐" data-zh="小姐" data-en="Ms.">小姐</option>
+              </select>
+            </div>
           </div>
 
           <div class="form-group">
@@ -929,7 +961,7 @@
           <span class="zh-only">重新開啟 LINE（JRS 金日鑫）</span>
           <span class="en-only">Reopen LINE (JRS Mac Repair)</span>
         </button>
-        <button type="button" class="btn-secondary" id="copyAgainBtn">再次複製上方報到文字</button>
+        <button type="button" class="btn-secondary" id="copyAgainBtn">再次複製報到文字</button>
       </section>
 
       <section class="card findmy-card" id="findMyCard">
@@ -1034,7 +1066,7 @@
       LINE_ID: "@qzs8714g",
       LINE_PAGE_URL: "https://page.line.me/qzs8714g",
       TERMS_VERSION: "v2026.12",
-      RAGIC_WEBHOOK_URL: 'https://jrs-repair-board.vercel.app/api/checkin'
+      RAGIC_WEBHOOK_URL: ""
     };
 
     const I18N = {
@@ -1048,9 +1080,9 @@
         errName: "請輸入您的姓名。",
         errTwPhone: "台灣手機號碼需為 10 碼（例如：0912-345678）。",
         errOtherPhone: "請輸入正確的聯絡電話（國外電話請加上國碼，如 +852...）。",
-        copyBtn: "再次複製上方報到文字",
+        copyBtn: "再次複製報到文字",
         copyOk: "✅ 已複製！請切換到 LINE 貼上送出",
-        copyFail: "請手動長按上方文字複製"
+        copyFail: "請手動複製報到內容"
       },
       en: {
         title: "JRS Mac Repair｜Service Terms & Check-in",
@@ -1064,7 +1096,7 @@
         errOtherPhone: "Please enter a valid phone number (include country code for international numbers).",
         copyBtn: "Copy Check-in Text Again",
         copyOk: "✅ Copied! Switch to LINE and paste to send",
-        copyFail: "Please long-press the text above to copy"
+        copyFail: "Unable to copy automatically"
       }
     };
 
@@ -1081,6 +1113,7 @@
     const form = document.getElementById("repairForm");
     const agreeCheck = document.getElementById("agreeCheck");
     const nameInput = document.getElementById("customerName");
+    const titleSelect = document.getElementById("customerTitle");
     const phoneInput = document.getElementById("customerPhone");
     const errorMsg = document.getElementById("errorMsg");
     const reopenLineBtn = document.getElementById("reopenLineBtn");
@@ -1101,6 +1134,11 @@
       phoneInput.placeholder = I18N[currentLang].phonePlaceholder;
       toggleAllBtn.textContent = isAllOpen ? I18N[currentLang].collapseAll : I18N[currentLang].expandAll;
       copyAgainBtn.textContent = I18N[currentLang].copyBtn;
+
+      Array.from(titleSelect.options).forEach((opt) => {
+        opt.textContent = opt.getAttribute(currentLang === "en" ? "data-en" : "data-zh");
+      });
+
       clearError();
     }
 
@@ -1254,15 +1292,23 @@
         formattedPhone = rawPhone.replace(/\s+/g, " ");
       }
 
+      const titleOpt = titleSelect.options[titleSelect.selectedIndex];
+      const titleText = currentLang === "en"
+        ? titleOpt.getAttribute("data-en")
+        : titleOpt.getAttribute("data-zh");
+      const displayName = currentLang === "en"
+        ? titleText + " " + name
+        : name + " " + titleText;
+
       const timestamp = formatNow();
       const message = currentLang === "en"
         ? "[Repair Check-in & Terms Agreement]\n" +
-          "Name: " + name + "\n" +
+          "Name: " + displayName + "\n" +
           "Phone: " + formattedPhone + "\n" +
           "Status: Agreed to Repair Service Terms & Conditions (" + CONFIG.TERMS_VERSION + ")\n" +
           "Agreed at: " + timestamp
         : "【送修報到與條款同意】\n" +
-          "姓名：" + name + "\n" +
+          "姓名：" + displayName + "\n" +
           "電話：" + formattedPhone + "\n" +
           "狀態：已詳閱並同意維修服務條款與注意事項（" + CONFIG.TERMS_VERSION + "）\n" +
           "同意時間：" + timestamp;
@@ -1281,7 +1327,7 @@
       await copyToClipboard(message);
 
       syncToRagicIfEnabled({
-        name: name,
+        name: displayName,
         phone: formattedPhone,
         lang: currentLang,
         version: CONFIG.TERMS_VERSION,
